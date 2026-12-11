@@ -1,0 +1,137 @@
+-- ============================================================================
+-- FIFA World Cup Data Analytics (1930-2026) — Power BI DAX Measures
+-- ============================================================================
+
+-- 1. Core KPI Measures
+Total Tournaments = DISTINCTCOUNT(Tournaments[tournament_id])
+
+Total Matches = DISTINCTCOUNT(Matches[match_id])
+
+Total Goals =
+SUMX(
+    Matches,
+    Matches[home_team_score] + Matches[away_team_score]
+)
+
+Average Goals per Match =
+DIVIDE([Total Goals], [Total Matches], 0)
+
+Total Teams = DISTINCTCOUNT(Participations[team_id])
+
+Total Participations = COUNTROWS(Participations)
+
+Total Players = DISTINCTCOUNT(Players[player_id])
+
+-- 2. Team Performance Measures (Evaluated on Team_Matches)
+Team Matches Played = COUNTROWS(Team_Matches)
+
+Team Wins =
+CALCULATE(
+    COUNTROWS(Team_Matches),
+    Team_Matches[result] = "Win"
+)
+
+Team Draws =
+CALCULATE(
+    COUNTROWS(Team_Matches),
+    Team_Matches[result] = "Draw"
+)
+
+Team Losses =
+CALCULATE(
+    COUNTROWS(Team_Matches),
+    Team_Matches[result] = "Loss"
+)
+
+Team Win Rate % =
+DIVIDE([Team Wins], [Team Matches Played], 0) * 100
+
+Team Goals For = SUM(Team_Matches[goals_for])
+
+Team Goals Against = SUM(Team_Matches[goals_against])
+
+Team Goal Difference = [Team Goals For] - [Team Goals Against]
+
+Most Successful Team =
+VAR TopTeam =
+    TOPN(
+        1,
+        VALUES(Tournaments[winner]),
+        CALCULATE(COUNTROWS(Tournaments)),
+        DESC
+    )
+RETURN
+    CONCATENATEX(TopTeam, Tournaments[winner], ", ")
+
+Highest Scoring Team =
+VAR TopScoring =
+    TOPN(
+        1,
+        VALUES(Teams[team_name]),
+        [Team Goals For],
+        DESC
+    )
+RETURN
+    CONCATENATEX(TopScoring, Teams[team_name], ", ")
+
+-- 3. Match & Stage Measures
+Extra Time Matches =
+CALCULATE(
+    [Total Matches],
+    Matches[extra_time] = 1
+)
+
+Extra Time % =
+DIVIDE([Extra Time Matches], [Total Matches], 0) * 100
+
+Penalty Shootout Matches =
+CALCULATE(
+    [Total Matches],
+    Matches[penalty_shootout] = 1
+)
+
+Penalty Shootout % =
+DIVIDE([Penalty Shootout Matches], [Total Matches], 0) * 100
+
+-- 4. Player Measures (Coverage-Aware)
+Player Goals (All Eras) =
+CALCULATE(
+    COUNTROWS(Goals),
+    Goals[own_goal] = 0
+)
+
+Player Appearances (1970-2026) = COUNTROWS(Player_Appearances)
+
+Player Goals (1970-2026) =
+CALCULATE(
+    COUNTROWS(Goals),
+    Goals[own_goal] = 0,
+    Tournaments[year] >= 1970
+)
+
+Goals per Appearance (1970-2026) =
+DIVIDE([Player Goals (1970-2026)], [Player Appearances (1970-2026)], BLANK())
+
+Leading Goal Scorer =
+VAR TopPlayer =
+    TOPN(
+        1,
+        VALUES(Players[player_name]),
+        [Player Goals (All Eras)],
+        DESC
+    )
+RETURN
+    CONCATENATEX(TopPlayer, Players[player_name], ", ")
+
+-- 5. Stadium & Attendance Measures (2026 Only for Attendance)
+Average Attendance (2026) =
+CALCULATE(
+    AVERAGE(Matches[attendance]),
+    NOT(ISBLANK(Matches[attendance]))
+)
+
+Total Attendance (2026) =
+CALCULATE(
+    SUM(Matches[attendance]),
+    NOT(ISBLANK(Matches[attendance]))
+)
