@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p1_hero_title",
+  "position": { "x": 36, "y": 24, "z": 300, "height": 98, "width": 1060, "tabOrder": 300 },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "FIFA WORLD CUP ANALYTICS",
+                    "textStyle": { "fontFamily": "Segoe UI", "fontSize": "28pt", "fontWeight": "bold", "color": "#FFFFFF" }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A Historical Journey Through World Football (1930–2026)",
+                    "textStyle": { "fontFamily": "Segoe UI", "fontSize": "13pt", "fontWeight": "bold", "color": "#D4AF37" }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "dropShadow": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }]
+    }
+  }
+}

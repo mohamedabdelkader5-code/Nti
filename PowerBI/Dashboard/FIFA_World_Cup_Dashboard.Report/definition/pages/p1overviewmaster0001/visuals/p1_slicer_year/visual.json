@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p1_slicer_year",
+  "position": { "x": 1220, "y": 34, "z": 310, "height": 76, "width": 230, "tabOrder": 310 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            { "field": { "Column": { "Expression": { "SourceRef": { "Entity": "Tournaments" } }, "Property": "year" } }, "queryRef": "Tournaments.year", "nativeQueryRef": "year" }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [{ "properties": { "mode": { "expr": { "Literal": { "Value": "'Dropdown'" } } } } }],
+      "header": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'Tournament Year'" } } }, "fontColor": { "solid": { "color": "#D4AF37" } } } }]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#14233D" } }, "transparency": { "expr": { "Literal": { "Value": "15D" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#D4AF37" } }, "radius": { "expr": { "Literal": { "Value": "10D" } } } } }]
+    }
+  }
+}

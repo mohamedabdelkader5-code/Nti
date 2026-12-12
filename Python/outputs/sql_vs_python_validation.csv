@@ -1,0 +1,15 @@
+KPI_Metric,SQL_Value,Python_Value,Difference,Status
+total_tournaments,23.0,23.0,0.0,MATCH
+total_matches,1068.0,1068.0,0.0,MATCH
+total_goals,3028.0,3028.0,0.0,MATCH
+avg_goals_per_match,2.84,2.84,0.0,MATCH
+total_teams,90.0,90.0,0.0,MATCH
+total_participations,537.0,537.0,0.0,MATCH
+total_players,9406.0,9406.0,0.0,MATCH
+total_stadiums,209.0,209.0,0.0,MATCH
+total_team_matches,2136.0,2136.0,0.0,MATCH
+total_appearances_1970_2026,23906.0,23906.0,0.0,MATCH
+extra_time_matches,82.0,82.0,0.0,MATCH
+shootout_matches,39.0,39.0,0.0,MATCH
+matches_with_attendance_2026,104.0,104.0,0.0,MATCH
+avg_attendance_2026,65490.06,65490.06,0.0,MATCH

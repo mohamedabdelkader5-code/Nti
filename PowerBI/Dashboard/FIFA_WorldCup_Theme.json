@@ -1,0 +1,80 @@
+{
+  "name": "FIFA World Cup Dark Navy & Gold",
+  "dataColors": [
+    "#D4AF37",
+    "#2DD4BF",
+    "#60A5FA",
+    "#F87171",
+    "#A78BFA",
+    "#34D399",
+    "#FBBF24",
+    "#38BDF8"
+  ],
+  "background": "#0B162C",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#D4AF37",
+  "good": "#2DD4BF",
+  "neutral": "#D4AF37",
+  "bad": "#F87171",
+  "maximum": "#D4AF37",
+  "center": "#60A5FA",
+  "minimum": "#1E3A5F",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Bold",
+      "color": "#D4AF37"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#CBD5E1"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#CBD5E1"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#132440" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#1E3A5F" } },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#0B162C" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

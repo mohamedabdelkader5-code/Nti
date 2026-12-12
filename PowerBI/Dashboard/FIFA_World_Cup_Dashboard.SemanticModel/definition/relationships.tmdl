@@ -1,0 +1,80 @@
+relationship dbd5f841-cd8e-4ca9-94d5-29a00a336c9c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Matches.match_date
+	toColumn: LocalDateTable_1d2e19e8-2702-430c-bca4-bfdc04c5dbc4.Date
+
+relationship AutoDetected_c75fb472-6b93-4d64-b046-2eb975f75b04
+	fromColumn: Goals.match_id
+	toColumn: Matches.match_id
+
+relationship AutoDetected_98c5033f-da23-495b-b82c-3d7aa6fa12b0
+	fromColumn: Player_Appearances.match_id
+	toColumn: Matches.match_id
+
+relationship AutoDetected_44b39c26-12ee-4cd6-b847-82b19bf930e7
+	fromColumn: Matches.stadium_id
+	toColumn: Stadiums.stadium_id
+
+relationship AutoDetected_5853d14d-4af9-4103-b408-c1026409170f
+	fromColumn: Team_Matches.match_id
+	toColumn: Matches.match_id
+
+relationship 527f7d06-9ceb-4f93-8cbb-a65c128d5268
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tournaments.start_date
+	toColumn: LocalDateTable_16644d37-f9e2-4122-8639-4c33ba333980.Date
+
+relationship 85bbf24f-5723-4c06-bf95-6a6c554d3fbd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tournaments.end_date
+	toColumn: LocalDateTable_c4f8fa27-6aec-4f80-b5a7-7886d7334775.Date
+
+relationship AutoDetected_45164f86-985f-40a3-bd00-326540c076f5
+	fromColumn: Matches.tournament_id
+	toColumn: Tournaments.tournament_id
+
+relationship AutoDetected_99ee8fc5-5cf5-4bc5-903e-cda6932ba3e1
+	fromColumn: Squads.tournament_id
+	toColumn: Tournaments.tournament_id
+
+relationship AutoDetected_241554c8-3e25-441b-becf-a69e766a134a
+	fromColumn: Goals.team_id
+	toColumn: Teams.team_id
+
+relationship AutoDetected_72247327-173e-488a-ab00-36781d90aded
+	fromColumn: Player_Appearances.team_id
+	toColumn: Teams.team_id
+
+relationship AutoDetected_9dac063a-5dcf-4e32-afcf-f3cd3c2aab5e
+	fromColumn: Squads.team_id
+	toColumn: Teams.team_id
+
+relationship AutoDetected_ebbf9f70-f6bb-4d84-8e01-73ad03f03a85
+	fromColumn: Team_Matches.team_id
+	toColumn: Teams.team_id
+
+relationship AutoDetected_e59f6584-10d8-4119-b602-53a36906ff69
+	fromColumn: Goals.player_id
+	toColumn: Players.player_id
+
+relationship AutoDetected_41b71e4b-1195-48be-a82b-47698dd97158
+	fromColumn: Player_Appearances.player_id
+	toColumn: Players.player_id
+
+relationship AutoDetected_05c6aea7-32ef-4aed-b68c-93121e883782
+	fromColumn: Squads.player_id
+	toColumn: Players.player_id
+
+relationship AutoDetected_e8e41113-2421-442e-b48b-284fef6147de
+	fromColumn: Participations.team_id
+	toColumn: Teams.team_id
+
+relationship AutoDetected_31376b12-8ef6-4fdd-bd43-16986b2196c7
+	fromColumn: Participations.tournament_id
+	toColumn: Tournaments.tournament_id
+
+relationship 777b1077-cbaa-439c-ae1b-8a378df7584a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Players.birth_date
+	toColumn: LocalDateTable_3ec77999-1ca7-4714-a847-1955c5387603.Date
+

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p1_insights_box",
+  "position": { "x": 1236, "y": 620, "z": 3300, "height": 432, "width": 652, "tabOrder": 3300 },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  { "value": "KEY HISTORICAL INSIGHTS (1930–2026)", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "14pt", "fontWeight": "bold", "color": "#D4AF37" } }
+                ]
+              },
+              {
+                "textRuns": [
+                  { "value": "\n• Tournament Expansion: ", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "fontWeight": "bold", "color": "#2DD4BF" } },
+                  { "value": "Expanded from 13 teams (1930) to 16 (1934–1978), 24 (1982–1994), 32 (1998–2022), and 48 teams in 2026 — driving match count from 18 to 104 per edition.", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "color": "#E2E8F0" } }
+                ]
+              },
+              {
+                "textRuns": [
+                  { "value": "\n• Match & Goal Volume: ", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "fontWeight": "bold", "color": "#2DD4BF" } },
+                  { "value": "Across 23 editions, 1,068 matches have produced 3,028 normal/extra-time goals (historical average: 2.84 goals per match, excluding penalty shootouts).", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "color": "#E2E8F0" } }
+                ]
+              },
+              {
+                "textRuns": [
+                  { "value": "\n• Scoring Trends: ", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "fontWeight": "bold", "color": "#2DD4BF" } },
+                  { "value": "Scoring intensity peaked in Switzerland 1954 (5.38 goals/match across 26 matches), whereas expanded 2026 produced the highest total goal volume.", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "color": "#E2E8F0" } }
+                ]
+              },
+              {
+                "textRuns": [
+                  { "value": "\n• Most Successful Nations: ", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "fontWeight": "bold", "color": "#2DD4BF" } },
+                  { "value": "Brazil leads World Cup history with 5 titles, 79 match wins, 247 goals scored, and a +135 goal difference across all 23 editions.", "textStyle": { "fontFamily": "Segoe UI", "fontSize": "11pt", "color": "#E2E8F0" } }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#14233D" } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#D4AF37" } }, "radius": { "expr": { "Literal": { "Value": "10D" } } } } }]
+    }
+  }
+}

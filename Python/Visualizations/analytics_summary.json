@@ -1,0 +1,210 @@
+{
+  "kpis": {
+    "total_tournaments": 23,
+    "total_matches": 1068,
+    "total_goals": 3028,
+    "avg_goals_per_match": 2.84,
+    "total_teams": 90,
+    "total_participations": 537,
+    "total_players": 9406,
+    "total_stadiums": 209,
+    "total_appearances_1970_2026": 23906,
+    "extra_time_matches": 82,
+    "extra_time_pct": 7.68,
+    "shootout_matches": 39,
+    "shootout_pct": 3.65
+  },
+  "highest_total_goals_edition": {
+    "year": 2026,
+    "host_country": "Canada, Mexico, United States",
+    "total_goals": 308,
+    "total_matches": 104
+  },
+  "lowest_total_goals_edition": {
+    "year": 1930,
+    "host_country": "Uruguay",
+    "total_goals": 70,
+    "total_matches": 18
+  },
+  "highest_avg_goals_edition": {
+    "year": 1954,
+    "host_country": "Switzerland",
+    "avg_goals_per_match": 5.38
+  },
+  "lowest_avg_goals_edition": {
+    "year": 1990,
+    "host_country": "Italy",
+    "avg_goals_per_match": 2.21
+  },
+  "top_teams_by_wins": [
+    {
+      "team_name": "Brazil",
+      "matches_played": 119,
+      "wins": 79,
+      "win_rate_pct": 66.39,
+      "goals_for": 247,
+      "goal_difference": 135,
+      "world_cup_titles": 5
+    },
+    {
+      "team_name": "Argentina",
+      "matches_played": 96,
+      "wins": 54,
+      "win_rate_pct": 56.25,
+      "goals_for": 171,
+      "goal_difference": 62,
+      "world_cup_titles": 3
+    },
+    {
+      "team_name": "France",
+      "matches_played": 81,
+      "wins": 45,
+      "win_rate_pct": 55.56,
+      "goals_for": 156,
+      "goal_difference": 61,
+      "world_cup_titles": 2
+    },
+    {
+      "team_name": "Italy",
+      "matches_played": 83,
+      "wins": 45,
+      "win_rate_pct": 54.22,
+      "goals_for": 128,
+      "goal_difference": 51,
+      "world_cup_titles": 4
+    },
+    {
+      "team_name": "Spain",
+      "matches_played": 75,
+      "wins": 38,
+      "win_rate_pct": 50.67,
+      "goals_for": 122,
+      "goal_difference": 46,
+      "world_cup_titles": 2
+    }
+  ],
+  "host_advantage": {
+    "table": [
+      {
+        "host_status": "Host",
+        "matches": 136,
+        "wins": 83,
+        "draws": 23,
+        "losses": 30,
+        "win_rate_pct": 61.03,
+        "avg_goals_for": 1.85,
+        "avg_goals_against": 1.01
+      },
+      {
+        "host_status": "Non-Host",
+        "matches": 2000,
+        "wins": 747,
+        "draws": 453,
+        "losses": 800,
+        "win_rate_pct": 37.35,
+        "avg_goals_for": 1.39,
+        "avg_goals_against": 1.45
+      }
+    ],
+    "chi2_stat": 29.065,
+    "p_value": 6.999765656129771e-08
+  },
+  "top_scorers": [
+    {
+      "player_name": "Kylian Mbapp\u00e9",
+      "team_name": "France",
+      "total_goals": 22
+    },
+    {
+      "player_name": "Lionel Messi",
+      "team_name": "Argentina",
+      "total_goals": 21
+    },
+    {
+      "player_name": "Miroslav Klose",
+      "team_name": "Germany",
+      "total_goals": 16
+    },
+    {
+      "player_name": "Ronaldo",
+      "team_name": "Brazil",
+      "total_goals": 15
+    },
+    {
+      "player_name": "Gerd M\u00fcller",
+      "team_name": "West Germany",
+      "total_goals": 14
+    }
+  ],
+  "top_appearances": [
+    {
+      "player_name": "Lionel Messi",
+      "team_name": "Argentina",
+      "total_apps": 34
+    },
+    {
+      "player_name": "Cristiano Ronaldo",
+      "team_name": "Portugal",
+      "total_apps": 27
+    },
+    {
+      "player_name": "Miroslav Klose",
+      "team_name": "Germany",
+      "total_apps": 24
+    },
+    {
+      "player_name": "Luka Modri\u0107",
+      "team_name": "Croatia",
+      "total_apps": 23
+    },
+    {
+      "player_name": "Manuel Neuer",
+      "team_name": "Germany",
+      "total_apps": 23
+    }
+  ],
+  "player_age_stats": {
+    "mean_age": 27.5,
+    "median_age": 27.33,
+    "min_age": 17.11,
+    "max_age": 51.97,
+    "std_age": 3.76
+  },
+  "attendance_2026": [
+    {
+      "stage_name": "Final",
+      "matches": 1,
+      "avg_attendance": 80663.0
+    },
+    {
+      "stage_name": "Round of 16",
+      "matches": 8,
+      "avg_attendance": 69612.0
+    },
+    {
+      "stage_name": "Semi-Finals",
+      "matches": 2,
+      "avg_attendance": 69208.0
+    },
+    {
+      "stage_name": "Quarter-Finals",
+      "matches": 4,
+      "avg_attendance": 66957.0
+    },
+    {
+      "stage_name": "Round of 32",
+      "matches": 16,
+      "avg_attendance": 66134.0
+    },
+    {
+      "stage_name": "First Stage",
+      "matches": 72,
+      "avg_attendance": 64508.0
+    },
+    {
+      "stage_name": "Third-Place Match",
+      "matches": 1,
+      "avg_attendance": 64478.0
+    }
+  ]
+}

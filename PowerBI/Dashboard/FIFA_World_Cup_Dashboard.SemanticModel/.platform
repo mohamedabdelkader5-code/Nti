@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FIFA_World_Cup_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "816e88b2-f516-4d51-bf4c-2b3125990dda"
+  }
+}

@@ -1,0 +1,53 @@
+table Players
+	lineageTag: e88d2536-66a2-4a49-b00c-15237c33edf9
+
+	column player_id
+		dataType: string
+		lineageTag: 6f9cac13-9b32-450a-9cca-b0bb03bd13aa
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_name
+		dataType: string
+		lineageTag: 6fccac12-ab7d-4140-9500-883dbd3c1f9b
+		summarizeBy: none
+		sourceColumn: player_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 67242dab-9c07-4a9a-bbae-a5d6e57f4f6b
+		summarizeBy: none
+		sourceColumn: birth_date
+
+		variation Variation
+			isDefault
+			relationship: 777b1077-cbaa-439c-ae1b-8a378df7584a
+			defaultHierarchy: LocalDateTable_3ec77999-1ca7-4714-a847-1955c5387603.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Players = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Players.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"player_id", type text}, {"player_name", type text}, {"birth_date", type text}}),
+				    #"Replaced Unavailable Birth Dates" = Table.ReplaceValue(#"Changed Type1","not available",null,Replacer.ReplaceValue,{"birth_date"}),
+				    #"Replaced Empty Birth Dates" = Table.ReplaceValue(#"Replaced Unavailable Birth Dates","",null,Replacer.ReplaceValue,{"birth_date"}),
+				    #"Changed Birth Date Type" = Table.TransformColumnTypes(#"Replaced Empty Birth Dates",{{"birth_date", type date}},"en-US")
+				in
+				    #"Changed Birth Date Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

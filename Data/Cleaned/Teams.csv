@@ -1,0 +1,91 @@
+team_id,team_name,team_code,region_name,confederation_code
+T-01,Algeria,DZA,Africa,CAF
+T-02,Angola,AGO,Africa,CAF
+T-03,Argentina,ARG,South America,CONMEBOL
+T-04,Australia,AUS,Oceania,AFC
+T-05,Austria,AUT,Europe,UEFA
+T-06,Belgium,BEL,Europe,UEFA
+T-07,Bolivia,BOL,South America,CONMEBOL
+T-08,Bosnia and Herzegovina,BIH,Europe,UEFA
+T-09,Brazil,BRA,South America,CONMEBOL
+T-10,Bulgaria,BGR,Europe,UEFA
+T-11,Cameroon,CMR,Africa,CAF
+T-12,Canada,CAN,North America,CONCACAF
+T-13,Chile,CHL,South America,CONMEBOL
+T-14,China,CHN,East Asia,AFC
+T-16,Colombia,COL,South America,CONMEBOL
+T-17,Costa Rica,CRI,Central America,CONCACAF
+T-18,Croatia,HRV,Europe,UEFA
+T-19,Cuba,CUB,Caribbean,CONCACAF
+T-20,Czech Republic,CZE,Europe,UEFA
+T-21,Czechoslovakia,CSK,Europe,UEFA
+T-22,Denmark,DNK,Europe,UEFA
+T-23,Dutch East Indies,IDN,South East Asia,AFC
+T-24,East Germany,DDR,Europe,UEFA
+T-25,Ecuador,ECU,South America,CONMEBOL
+T-26,Egypt,EGY,Africa,CAF
+T-27,El Salvador,SLV,Central America,CONCACAF
+T-28,England,ENG,Europe,UEFA
+T-30,France,FRA,Europe,UEFA
+T-31,Germany,DEU,Europe,UEFA
+T-32,Ghana,GHA,Africa,CAF
+T-33,Greece,GRC,Europe,UEFA
+T-34,Haiti,HTI,Caribbean,CONCACAF
+T-35,Honduras,HND,Central America,CONCACAF
+T-36,Hungary,HUN,Europe,UEFA
+T-37,Iceland,ISL,Europe,UEFA
+T-38,Iran,IRN,Middle East,AFC
+T-39,Iraq,IRQ,Middle East,AFC
+T-40,Israel,ISR,Middle East,UEFA
+T-41,Italy,ITA,Europe,UEFA
+T-42,Ivory Coast,CIV,Africa,CAF
+T-43,Jamaica,JAM,Caribbean,CONCACAF
+T-44,Japan,JPN,East Asia,AFC
+T-45,Kuwait,KWT,Middle East,AFC
+T-46,Mexico,MEX,North America,CONCACAF
+T-47,Morocco,MAR,Africa,CAF
+T-48,Netherlands,NLD,Europe,UEFA
+T-49,New Zealand,NZL,Oceania,OFC
+T-50,Nigeria,NGA,Africa,CAF
+T-51,North Korea,PRK,East Asia,AFC
+T-52,Northern Ireland,NIR,Europe,UEFA
+T-53,Norway,NOR,Europe,UEFA
+T-54,Panama,PAN,Central America,CONCACAF
+T-55,Paraguay,PRY,South America,CONMEBOL
+T-56,Peru,PER,South America,CONMEBOL
+T-57,Poland,POL,Europe,UEFA
+T-58,Portugal,PRT,Europe,UEFA
+T-59,Qatar,QAT,Middle East,AFC
+T-60,Republic of Ireland,IRL,Europe,UEFA
+T-61,Romania,ROU,Europe,UEFA
+T-62,Russia,RUS,"Europe, Asia",UEFA
+T-63,Saudi Arabia,SAU,,AFC
+T-64,Scotland,SCO,Europe,UEFA
+T-65,Senegal,SEN,Africa,CAF
+T-66,Serbia,SRB,Europe,UEFA
+T-67,Serbia and Montenegro,SCG,Europe,UEFA
+T-68,Slovakia,SVK,Europe,UEFA
+T-69,Slovenia,SVN,Europe,UEFA
+T-70,South Africa,ZAF,Africa,CAF
+T-71,South Korea,KOR,East Asia,AFC
+T-72,Soviet Union,SUN,"Europe, Asia",UEFA
+T-73,Spain,ESP,Europe,UEFA
+T-74,Sweden,SWE,Europe,UEFA
+T-75,Switzerland,CHE,Europe,UEFA
+T-77,Togo,TGO,Africa,CAF
+T-78,Trinidad and Tobago,TTO,Caribbean,CONCACAF
+T-79,Tunisia,TUN,Africa,CAF
+T-80,Turkey,TUR,"Europe, Asia",UEFA
+T-81,Ukraine,UKR,Europe,UEFA
+T-82,United Arab Emirates,ARE,Middle East,AFC
+T-83,United States,USA,North America,CONCACAF
+T-84,Uruguay,URY,South America,CONMEBOL
+T-85,Wales,WAL,Europe,UEFA
+T-86,West Germany,DEU,Europe,UEFA
+T-87,Yugoslavia,YUG,Europe,UEFA
+T-88,Zaire,COD,Africa,CAF
+T26-COD,Congo DR,COD,,CAF
+T26-CPV,Cabo Verde,CPV,,CAF
+T26-CUW,Curaçao,CUW,,CONCACAF
+T26-JOR,Jordan,JOR,,AFC
+T26-UZB,Uzbekistan,UZB,,AFC

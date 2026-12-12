@@ -148,8 +148,11 @@ def main():
     st["stadium_capacity"] = pd.to_numeric(st["stadium_capacity"], errors="coerce").astype("Int64")
     dfs["Stadiums.csv"] = st
 
-    # 4. Players.csv
+    # 4. Players.csv — normalize literal "not available" birth dates to NaN (76 rows + 79 blanks = 155 NULLs)
     pl = dfs["Players.csv"]
+    pl["birth_date"] = pl["birth_date"].apply(
+        lambda x: np.nan if isinstance(x, str) and x.strip().lower() == "not available" else x
+    )
     dfs["Players.csv"] = pl
 
     # 5. Matches.csv

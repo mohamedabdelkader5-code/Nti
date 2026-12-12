@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p2_hero_overlay",
+  "position": { "x": 0, "y": 0, "z": 200, "height": 98, "width": 1920, "tabOrder": 200 },
+  "visual": {
+    "visualType": "shape",
+    "objects": {
+      "shape": [{ "properties": { "tileShape": { "expr": { "Literal": { "Value": "'rectangle'" } } } } }],
+      "fill": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "fillColor": { "solid": { "color": "#0B162C" } }, "transparency": { "expr": { "Literal": { "Value": "30D" } } } } }],
+      "outline": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "dropShadow": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }]
+    }
+  }
+}

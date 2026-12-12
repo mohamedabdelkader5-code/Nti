@@ -14,3 +14,48 @@ Thumbs.db
 
 # Local logs
 *.log
+
+
+# Backup files
+Backup/
+
+# Power BI temporary files
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+**/~*.pbix
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+~$*.xlsx
+
+
+# Duplicate raw dataset
+/FIFA_World_Cup_Final/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Power BI local cache and settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+# Alternative Power BI dashboard backup
+PowerBI/Dashboard/FIFA_World_Cup_Dashboard.pbix.pbip
+PowerBI/Dashboard/FIFA_World_Cup_Dashboard.pbix.Report/
+PowerBI/Dashboard/FIFA_World_Cup_Dashboard.pbix.SemanticModel/
+~$*.pptx

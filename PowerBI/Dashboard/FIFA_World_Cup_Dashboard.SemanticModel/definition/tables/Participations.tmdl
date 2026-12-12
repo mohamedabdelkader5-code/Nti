@@ -1,0 +1,33 @@
+table Participations
+	lineageTag: b8752b1c-3179-4080-a012-f523d7e7b4f6
+
+	column tournament_id
+		dataType: string
+		lineageTag: 72caac00-1ffd-4a91-b729-ff71aebd7f35
+		summarizeBy: none
+		sourceColumn: tournament_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: string
+		lineageTag: 95cf056d-bcca-41f3-9cb8-e29c80686d96
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Participations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Participations.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tournament_id", type text}, {"team_id", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

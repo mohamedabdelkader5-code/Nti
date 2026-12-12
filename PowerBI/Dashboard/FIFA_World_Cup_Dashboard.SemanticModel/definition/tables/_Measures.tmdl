@@ -1,0 +1,128 @@
+table _Measures
+	lineageTag: 3d52f51b-9647-419f-b9f2-975f537e64db
+
+	measure 'Total Tournaments' = DISTINCTCOUNT(Tournaments[tournament_id])
+		formatString: #,0
+		lineageTag: 8f52ba9d-0cb2-4229-88c3-4c6cd37976dd
+
+	measure 'Total Matches' = DISTINCTCOUNT(Matches[match_id])
+		formatString: #,0
+		lineageTag: 9f09740d-2bc6-42f7-8a19-1616a170e758
+
+	measure 'Total Goals' = SUMX(Matches, Matches[home_team_score] + Matches[away_team_score])
+		formatString: #,0
+		lineageTag: d8d7e3fd-a683-4a42-bfc1-bc70484ac1d2
+
+	measure 'Average Goals per Match' = DIVIDE([Total Goals], [Total Matches], 0)
+		formatString: 0.00
+		lineageTag: 971940bc-7115-40d9-a0cf-fbc9d3030a2b
+
+	measure 'Total Teams' = DISTINCTCOUNT(Participations[team_id])
+		formatString: #,0
+		lineageTag: e4bb4252-23f4-4c6d-8f6d-8f7624cc36d2
+
+	measure 'Total Participations' = COUNTROWS(Participations)
+		formatString: #,0
+		lineageTag: 93033846-1696-4691-8341-4769202f690b
+
+	measure 'Total Players' = DISTINCTCOUNT(Players[player_id])
+		formatString: #,0
+		lineageTag: 44a2efb6-acc8-4f13-b00d-cb9971a9cc9a
+
+	measure 'Team Matches Played' = COUNTROWS(Team_Matches)
+		formatString: #,0
+		lineageTag: fb3ab9ef-445c-462b-bf7a-fdc5b9dbcc7f
+
+	measure 'Team Wins' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Win")
+		formatString: #,0
+		lineageTag: 41131f5f-65eb-4a51-93f3-fd88e8d8258c
+
+	measure 'Team Draws' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Draw")
+		formatString: #,0
+		lineageTag: 473494c4-0751-4d5c-9e8b-1db21ab0e108
+
+	measure 'Team Losses' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Loss")
+		formatString: #,0
+		lineageTag: 089e81d0-efdf-42cd-80e3-b054bc2cecd2
+
+	measure 'Team Win Rate %' = DIVIDE([Team Wins], [Team Matches Played], 0) * 100
+		formatString: 0.00
+		lineageTag: c2971d9c-861e-4aee-b57a-392052006096
+
+	measure 'Team Goals For' = SUM(Team_Matches[goals_for])
+		formatString: #,0
+		lineageTag: 7ea91217-7f65-4288-9e60-96ee3233e6d2
+
+	measure 'Team Goals Against' = SUM(Team_Matches[goals_against])
+		formatString: #,0
+		lineageTag: f7d5af18-67af-4f1a-933d-f2531c771403
+
+	measure 'Team Goal Difference' = [Team Goals For] - [Team Goals Against]
+		formatString: +#,0;-#,0;0
+		lineageTag: 0f92609d-ed12-44d8-a93c-1635c70373f3
+
+	measure 'Most Successful Team' = VAR TopTeam = TOPN(1, VALUES(Tournaments[winner]), CALCULATE(COUNTROWS(Tournaments)), DESC) RETURN CONCATENATEX(TopTeam, Tournaments[winner], ", ")
+		lineageTag: fb631852-2281-40e9-a40b-295d3748d998
+
+	measure 'Highest Scoring Team' = VAR TopScoring = TOPN(1, VALUES(Teams[team_name]), [Team Goals For], DESC) RETURN CONCATENATEX(TopScoring, Teams[team_name], ", ")
+		lineageTag: b0754376-bb4b-4bec-bc42-5b7dd35547af
+
+	measure 'Extra Time Matches' = CALCULATE([Total Matches], Matches[extra_time] = 1)
+		formatString: #,0
+		lineageTag: 1bca9917-a101-4a1b-b76b-9c68a88c32c1
+
+	measure 'Extra Time %' = DIVIDE([Extra Time Matches], [Total Matches], 0) * 100
+		formatString: 0.00
+		lineageTag: c590d483-0f28-437c-a767-803584ba2bfc
+
+	measure 'Penalty Shootout Matches' = CALCULATE([Total Matches], Matches[penalty_shootout] = 1)
+		formatString: #,0
+		lineageTag: 193040c0-5e43-4e52-8562-c0695755abe5
+
+	measure 'Penalty Shootout %' = DIVIDE([Penalty Shootout Matches], [Total Matches], 0) * 100
+		formatString: 0.00
+		lineageTag: 9544bea1-a9ad-4cd3-8e8f-24526f485975
+
+	measure 'Player Goals (All Eras)' = CALCULATE(COUNTROWS(Goals), Goals[own_goal] = 0)
+		formatString: #,0
+		lineageTag: 758671be-c387-4cf4-996f-7a904af76dbe
+
+	measure 'Player Appearances (1970-2026)' = COUNTROWS(Player_Appearances)
+		formatString: #,0
+		lineageTag: 0ac415b3-f91d-4a63-8504-a2fc2b6e9dd9
+
+	measure 'Player Goals (1970-2026)' = CALCULATE(COUNTROWS(Goals), Goals[own_goal] = 0, Tournaments[year] >= 1970)
+		formatString: #,0
+		lineageTag: e8ffcf55-2283-4eff-b228-5f965eb0cf94
+
+	measure 'Goals per Appearance (1970-2026)' = DIVIDE([Player Goals (1970-2026)], [Player Appearances (1970-2026)], BLANK())
+		formatString: 0.000
+		lineageTag: 49fdf5db-65c7-4a3c-9a66-44b4cbfd01db
+
+	measure 'Leading Goal Scorer' = VAR TopPlayer = TOPN(1, VALUES(Players[player_name]), [Player Goals (All Eras)], DESC) RETURN CONCATENATEX(TopPlayer, Players[player_name], ", ")
+		lineageTag: 539fd7a1-dbe9-4ed4-a6e8-ba09db392cbc
+
+	measure 'Average Attendance (2026)' = CALCULATE(AVERAGE(Matches[attendance]), NOT(ISBLANK(Matches[attendance])))
+		formatString: #,0
+		lineageTag: f9f9336c-af3c-4761-aef6-4342a0f07d45
+
+	measure 'Total Attendance (2026)' = CALCULATE(SUM(Matches[attendance]), NOT(ISBLANK(Matches[attendance])))
+		formatString: #,0
+		lineageTag: a223f32a-c973-4b7e-bda3-5905eb78e04c
+
+	measure 'Total Stadiums' = DISTINCTCOUNT(Stadiums[stadium_id])
+		formatString: #,0
+		lineageTag: 1b6e4c2a-9a10-4f7c-8e31-0a4b7c9d2e01
+
+	measure 'Matches with Attendance (2026)' = CALCULATE([Total Matches], NOT(ISBLANK(Matches[attendance])))
+		formatString: #,0
+		lineageTag: 2c7f5d3b-0b21-4e8d-9f42-1b5c8d0e3f02
+
+	measure 'Regular Time Matches' = CALCULATE([Total Matches], Matches[extra_time] = 0)
+		formatString: #,0
+		lineageTag: 3d8a6e4c-1c32-4f9e-a053-2c6d9e1f4a03
+
+	partition _Measures = m
+		mode: import
+		source = let Source = #table({"_"}, {}), Removed = Table.RemoveColumns(Source, {"_"}) in Removed
+

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p1_kpi_matches",
+  "position": { "x": 408, "y": 168, "z": 2100, "height": 118, "width": 352, "tabOrder": 2100 },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Matches" } }, "queryRef": "_Measures.Total Matches", "nativeQueryRef": "Total Matches" }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [{ "properties": { "color": { "solid": { "color": "#FFFFFF" } }, "fontSize": { "expr": { "Literal": { "Value": "32D" } } } } }],
+      "categoryLabels": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#CBD5E1" } } } }]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#14233D" } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#D4AF37" } }, "radius": { "expr": { "Literal": { "Value": "10D" } } } } }]
+    }
+  }
+}

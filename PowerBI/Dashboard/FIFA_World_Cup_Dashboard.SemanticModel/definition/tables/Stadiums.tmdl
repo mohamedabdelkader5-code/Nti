@@ -1,0 +1,56 @@
+table Stadiums
+	lineageTag: 8c017cc6-fe72-407c-8a76-2e2fba59c7b0
+
+	column stadium_id
+		dataType: string
+		lineageTag: 75dcdb79-2b2e-4827-945a-a215b6fa845b
+		summarizeBy: none
+		sourceColumn: stadium_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_name
+		dataType: string
+		lineageTag: 96e430b0-1cf2-49b7-893c-726fc7ae985b
+		summarizeBy: none
+		sourceColumn: stadium_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_name
+		dataType: string
+		lineageTag: 2b6cf5c0-6cef-4d7a-b8b9-478c218b2b63
+		summarizeBy: none
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: a167d32f-7081-45cd-b907-2dd18e0afef5
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: e3b9308b-53ba-43d4-928c-aab837eb11e4
+		summarizeBy: none
+		sourceColumn: stadium_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stadiums = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Stadiums.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"stadium_id", type text}, {"stadium_name", type text}, {"city_name", type text}, {"country_name", type text}, {"stadium_capacity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

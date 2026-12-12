@@ -1,0 +1,97 @@
+table Team_Matches
+	lineageTag: 916c1935-0841-494c-ad5f-f4ec32670c6a
+
+	column match_id
+		dataType: string
+		lineageTag: 0144ec17-07d4-4a6f-8c59-fcf9233debaa
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: string
+		lineageTag: 5cc5f986-fd60-43a0-bc20-98baeca1672e
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_id
+		dataType: string
+		lineageTag: 39c32640-47b8-4698-94b1-0965ee4308f0
+		summarizeBy: none
+		sourceColumn: opponent_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column side
+		dataType: string
+		lineageTag: 7cc535fc-9f7e-45c7-9407-b4e8e25980db
+		summarizeBy: none
+		sourceColumn: side
+
+		annotation SummarizationSetBy = Automatic
+
+	column goals_for
+		dataType: int64
+		formatString: 0
+		lineageTag: f56e6a31-076e-4470-b3d9-410d757d3a1e
+		summarizeBy: sum
+		sourceColumn: goals_for
+
+		annotation SummarizationSetBy = Automatic
+
+	column goals_against
+		dataType: int64
+		formatString: 0
+		lineageTag: 4056f1af-099b-4786-9fb0-ef6bb91782f4
+		summarizeBy: sum
+		sourceColumn: goals_against
+
+		annotation SummarizationSetBy = Automatic
+
+	column penalties_for
+		dataType: string
+		lineageTag: 84b4c398-f55b-4d57-81a0-f68339e51b19
+		summarizeBy: none
+		sourceColumn: penalties_for
+
+		annotation SummarizationSetBy = Automatic
+
+	column penalties_against
+		dataType: string
+		lineageTag: 7649ff25-033c-4658-ac0a-d589b4fdcbb4
+		summarizeBy: none
+		sourceColumn: penalties_against
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		dataType: string
+		lineageTag: cfcc091c-8abe-425f-b23d-b5559a652c5d
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	column shootout_result
+		dataType: string
+		lineageTag: e70bd88c-2d31-4341-8cd9-768989116bcd
+		summarizeBy: none
+		sourceColumn: shootout_result
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Team_Matches = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Team_Matches.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", type text}, {"team_id", type text}, {"opponent_id", type text}, {"side", type text}, {"goals_for", Int64.Type}, {"goals_against", Int64.Type}, {"penalties_for", type text}, {"penalties_against", type text}, {"result", type text}, {"shootout_result", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

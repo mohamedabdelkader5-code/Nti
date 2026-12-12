@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1020.3571986009587,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 14
+          },
+          "nodeIndex": "Goals",
+          "nodeLineageTag": "fe572f94-3b3f-45c7-a7bc-229a29ca35c1",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 0
+          },
+          "nodeIndex": "Matches",
+          "nodeLineageTag": "c1ddf842-7ea8-457b-b651-5f9a427f0460",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 86
+          },
+          "nodeIndex": "Participations",
+          "nodeLineageTag": "b8752b1c-3179-4080-a012-f523d7e7b4f6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 14
+          },
+          "nodeIndex": "Player_Appearances",
+          "nodeLineageTag": "903dfbe3-7f18-4f67-a6ea-ea113ba987e6",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 74
+          },
+          "nodeIndex": "Players",
+          "nodeLineageTag": "e88d2536-66a2-4a49-b00c-15237c33edf9",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 50
+          },
+          "nodeIndex": "Squads",
+          "nodeLineageTag": "830dd125-9885-4a8a-89fd-ca72459a295e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 50
+          },
+          "nodeIndex": "Stadiums",
+          "nodeLineageTag": "8c017cc6-fe72-407c-8a76-2e2fba59c7b0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 0
+          },
+          "nodeIndex": "Team_Matches",
+          "nodeLineageTag": "916c1935-0841-494c-ad5f-f4ec32670c6a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 50
+          },
+          "nodeIndex": "Teams",
+          "nodeLineageTag": "6b9ff896-4a08-42c9-b4cf-ec5b30a6fd47",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 26
+          },
+          "nodeIndex": "Tournaments",
+          "nodeLineageTag": "dc658cd6-cf61-4925-8829-fb7ebb2e6cad",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 86
+          },
+          "nodeIndex": "Table",
+          "nodeLineageTag": "6314d97e-ea95-41a0-8f5c-c422d42b5341",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "5027ebf8-0f1e-483a-882c-943aced92ccd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 70.955543900968934,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

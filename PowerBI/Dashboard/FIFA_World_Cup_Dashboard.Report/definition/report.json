@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "FIFA_WorldCup_Theme.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "FIFA_WorldCup_Theme.json",
+          "path": "FIFA_WorldCup_Theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "hero_overview_stadium.jpg",
+          "path": "hero_overview_stadium.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "accent_gold_trophy.jpg",
+          "path": "accent_gold_trophy.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_team_stadium.jpg",
+          "path": "hero_team_stadium.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_player_action.jpg",
+          "path": "hero_player_action.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_match_atmosphere.jpg",
+          "path": "hero_match_atmosphere.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_modern_arena.jpg",
+          "path": "hero_modern_arena.jpg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 0
+}

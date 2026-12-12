@@ -1,0 +1,88 @@
+createOrReplace
+
+	table _Measures
+
+		measure 'Total Tournaments' = DISTINCTCOUNT(Tournaments[tournament_id])
+			formatString: #,0
+
+		measure 'Total Matches' = DISTINCTCOUNT(Matches[match_id])
+			formatString: #,0
+
+		measure 'Total Goals' = SUMX(Matches, Matches[home_team_score] + Matches[away_team_score])
+			formatString: #,0
+
+		measure 'Average Goals per Match' = DIVIDE([Total Goals], [Total Matches], 0)
+			formatString: 0.00
+
+		measure 'Total Teams' = DISTINCTCOUNT(Participations[team_id])
+			formatString: #,0
+
+		measure 'Total Participations' = COUNTROWS(Participations)
+			formatString: #,0
+
+		measure 'Total Players' = DISTINCTCOUNT(Players[player_id])
+			formatString: #,0
+
+		measure 'Team Matches Played' = COUNTROWS(Team_Matches)
+			formatString: #,0
+
+		measure 'Team Wins' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Win")
+			formatString: #,0
+
+		measure 'Team Draws' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Draw")
+			formatString: #,0
+
+		measure 'Team Losses' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Loss")
+			formatString: #,0
+
+		measure 'Team Win Rate %' = DIVIDE([Team Wins], [Team Matches Played], 0) * 100
+			formatString: 0.00
+
+		measure 'Team Goals For' = SUM(Team_Matches[goals_for])
+			formatString: #,0
+
+		measure 'Team Goals Against' = SUM(Team_Matches[goals_against])
+			formatString: #,0
+
+		measure 'Team Goal Difference' = [Team Goals For] - [Team Goals Against]
+			formatString: +#,0;-#,0;0
+
+		measure 'Most Successful Team' = VAR TopTeam = TOPN(1, VALUES(Tournaments[winner]), CALCULATE(COUNTROWS(Tournaments)), DESC) RETURN CONCATENATEX(TopTeam, Tournaments[winner], ", ")
+
+		measure 'Highest Scoring Team' = VAR TopScoring = TOPN(1, VALUES(Teams[team_name]), [Team Goals For], DESC) RETURN CONCATENATEX(TopScoring, Teams[team_name], ", ")
+
+		measure 'Extra Time Matches' = CALCULATE([Total Matches], Matches[extra_time] = 1)
+			formatString: #,0
+
+		measure 'Extra Time %' = DIVIDE([Extra Time Matches], [Total Matches], 0) * 100
+			formatString: 0.00
+
+		measure 'Penalty Shootout Matches' = CALCULATE([Total Matches], Matches[penalty_shootout] = 1)
+			formatString: #,0
+
+		measure 'Penalty Shootout %' = DIVIDE([Penalty Shootout Matches], [Total Matches], 0) * 100
+			formatString: 0.00
+
+		measure 'Player Goals (All Eras)' = CALCULATE(COUNTROWS(Goals), Goals[own_goal] = 0)
+			formatString: #,0
+
+		measure 'Player Appearances (1970-2026)' = COUNTROWS(Player_Appearances)
+			formatString: #,0
+
+		measure 'Player Goals (1970-2026)' = CALCULATE(COUNTROWS(Goals), Goals[own_goal] = 0, Tournaments[year] >= 1970)
+			formatString: #,0
+
+		measure 'Goals per Appearance (1970-2026)' = DIVIDE([Player Goals (1970-2026)], [Player Appearances (1970-2026)], BLANK())
+			formatString: 0.000
+
+		measure 'Leading Goal Scorer' = VAR TopPlayer = TOPN(1, VALUES(Players[player_name]), [Player Goals (All Eras)], DESC) RETURN CONCATENATEX(TopPlayer, Players[player_name], ", ")
+
+		measure 'Average Attendance (2026)' = CALCULATE(AVERAGE(Matches[attendance]), NOT(ISBLANK(Matches[attendance])))
+			formatString: #,0
+
+		measure 'Total Attendance (2026)' = CALCULATE(SUM(Matches[attendance]), NOT(ISBLANK(Matches[attendance])))
+			formatString: #,0
+
+		partition _Measures = m
+			mode: import
+			source = let Source = #table({"_"}, {}), Removed = Table.RemoveColumns(Source, {"_"}) in Removed

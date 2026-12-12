@@ -1,0 +1,152 @@
+table Matches
+	lineageTag: c1ddf842-7ea8-457b-b651-5f9a427f0460
+
+	column match_id
+		dataType: string
+		lineageTag: 7976237e-848c-4e66-834a-c29fb492cb22
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tournament_id
+		dataType: string
+		lineageTag: 7bb5f898-27c8-41f9-8340-adb4e292e8cc
+		summarizeBy: none
+		sourceColumn: tournament_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a821bcb-6dd7-4608-8803-3d7ed2e46da2
+		summarizeBy: none
+		sourceColumn: match_date
+
+		variation Variation
+			isDefault
+			relationship: dbd5f841-cd8e-4ca9-94d5-29a00a336c9c
+			defaultHierarchy: LocalDateTable_1d2e19e8-2702-430c-bca4-bfdc04c5dbc4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stage_name
+		dataType: string
+		lineageTag: 003af396-e367-455a-abe2-e84ea145ea61
+		summarizeBy: none
+		sourceColumn: stage_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_name
+		dataType: string
+		lineageTag: 35cc7c07-e265-4178-aca3-b7c5a76422b0
+		summarizeBy: none
+		sourceColumn: group_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_id
+		dataType: string
+		lineageTag: 60bc6a80-ecc4-4ace-b81f-8472731f78d3
+		summarizeBy: none
+		sourceColumn: stadium_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_team_id
+		dataType: string
+		lineageTag: f5306639-0ee4-45b8-801d-5292555e7d8f
+		summarizeBy: none
+		sourceColumn: home_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_team_id
+		dataType: string
+		lineageTag: 70b651b5-dece-4b16-b581-aaa337348d37
+		summarizeBy: none
+		sourceColumn: away_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_team_score
+		dataType: int64
+		formatString: 0
+		lineageTag: b5d72a66-c00b-4cb1-8b7a-ccde44f8133d
+		summarizeBy: sum
+		sourceColumn: home_team_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_team_score
+		dataType: int64
+		formatString: 0
+		lineageTag: d46c6d1c-868d-4068-b6e4-fd8a32db87ee
+		summarizeBy: sum
+		sourceColumn: away_team_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_team_score_penalties
+		dataType: string
+		lineageTag: 15b6b278-f6f1-4919-9171-b850eb474e23
+		summarizeBy: none
+		sourceColumn: home_team_score_penalties
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_team_score_penalties
+		dataType: string
+		lineageTag: b56c0206-22b4-4f56-a8d1-9e1c13f6c177
+		summarizeBy: none
+		sourceColumn: away_team_score_penalties
+
+		annotation SummarizationSetBy = Automatic
+
+	column penalty_shootout
+		dataType: int64
+		formatString: 0
+		lineageTag: f7d640d6-9bbb-4e63-9d80-d9caa0222dae
+		summarizeBy: sum
+		sourceColumn: penalty_shootout
+
+		annotation SummarizationSetBy = Automatic
+
+	column extra_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 1939d5fe-76cb-4f8a-a0c2-cd194599dbb4
+		summarizeBy: sum
+		sourceColumn: extra_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column attendance
+		dataType: int64
+		formatString: 0
+		lineageTag: ed65b08f-41f9-4b6d-98ec-3bca2ff1077f
+		summarizeBy: sum
+		sourceColumn: attendance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Matches = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Matches.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", type text}, {"tournament_id", type text}, {"match_date", type date}, {"stage_name", type text}, {"group_name", type text}, {"stadium_id", type text}, {"home_team_id", type text}, {"away_team_id", type text}, {"home_team_score", Int64.Type}, {"away_team_score", Int64.Type}, {"home_team_score_penalties", type text}, {"away_team_score_penalties", type text}, {"penalty_shootout", Int64.Type}, {"extra_time", Int64.Type}, {"attendance", Int64.Type}}),
+				    #"Replaced Empty Attendance" = Table.ReplaceValue(#"Changed Type","",null,Replacer.ReplaceValue,{"attendance"}),
+				    #"Changed Attendance Type" = Table.TransformColumnTypes(#"Replaced Empty Attendance",{{"attendance", Int64.Type}})
+				in
+				    #"Changed Attendance Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

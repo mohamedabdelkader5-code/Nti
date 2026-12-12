@@ -1,0 +1,82 @@
+table Player_Appearances
+	lineageTag: 903dfbe3-7f18-4f67-a6ea-ea113ba987e6
+
+	column appearance_id
+		dataType: string
+		lineageTag: 2a398277-c74f-45b8-b07e-47cfef144232
+		summarizeBy: none
+		sourceColumn: appearance_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_id
+		dataType: string
+		lineageTag: a6a66e8f-e20a-4d9a-a059-39f11f95fdbb
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: string
+		lineageTag: e0353dcf-7f95-4504-9d7f-1335aad08251
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: string
+		lineageTag: f7621e2c-e4ae-44ad-9a68-9e88dd702dd1
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shirt_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 09649295-6196-4e6f-96c7-f7c177f28d21
+		summarizeBy: sum
+		sourceColumn: shirt_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_name
+		dataType: string
+		lineageTag: ade90358-2422-4e33-8674-57f1531887b4
+		summarizeBy: none
+		sourceColumn: position_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column starter
+		dataType: int64
+		formatString: 0
+		lineageTag: cb8fa637-b0a5-4532-96ec-08a6e9217c80
+		summarizeBy: sum
+		sourceColumn: starter
+
+		annotation SummarizationSetBy = Automatic
+
+	column substitute
+		dataType: int64
+		formatString: 0
+		lineageTag: 12449d93-02e2-4809-bf97-9f6d8c4a2e6b
+		summarizeBy: sum
+		sourceColumn: substitute
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Player_Appearances = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Player_Appearances.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"appearance_id", type text}, {"match_id", type text}, {"team_id", type text}, {"player_id", type text}, {"shirt_number", Int64.Type}, {"position_name", type text}, {"starter", Int64.Type}, {"substitute", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

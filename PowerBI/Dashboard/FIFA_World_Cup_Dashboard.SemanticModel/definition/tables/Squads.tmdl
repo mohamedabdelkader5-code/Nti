@@ -1,0 +1,56 @@
+table Squads
+	lineageTag: 830dd125-9885-4a8a-89fd-ca72459a295e
+
+	column tournament_id
+		dataType: string
+		lineageTag: a2fc2c0c-220d-48fa-bc68-6e40ef6dcd38
+		summarizeBy: none
+		sourceColumn: tournament_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: string
+		lineageTag: ed3bebbb-1875-4e6c-8baf-d071f9864054
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: string
+		lineageTag: 68337f25-9d6a-440b-9371-e77fe2dff393
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shirt_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d1aae26-6fb2-45e2-9297-a1941a8cb430
+		summarizeBy: sum
+		sourceColumn: shirt_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_name
+		dataType: string
+		lineageTag: e59846e8-575b-40d9-bfa8-42296f4cec6b
+		summarizeBy: none
+		sourceColumn: position_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Squads = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Squads.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tournament_id", type text}, {"team_id", type text}, {"player_id", type text}, {"shirt_number", Int64.Type}, {"position_name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

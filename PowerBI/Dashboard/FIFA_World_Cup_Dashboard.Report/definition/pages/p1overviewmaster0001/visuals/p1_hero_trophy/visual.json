@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p1_hero_trophy",
+  "position": { "x": 1756, "y": 14, "z": 330, "height": 118, "width": 124, "tabOrder": 330 },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "accent_gold_trophy.jpg"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "imageScaling": [{ "properties": { "imageScalingType": { "expr": { "Literal": { "Value": "'Fit'" } } } } }]
+    },
+    "visualContainerObjects": {
+      "background": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#D4AF37" } }, "radius": { "expr": { "Literal": { "Value": "10D" } } } } }],
+      "dropShadow": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } } } }]
+    }
+  }
+}

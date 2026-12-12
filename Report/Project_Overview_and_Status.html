@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>FIFA World Cup Data Analytics (1930–2026) — شرح المشروع وحالة الإنجاز</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.75;
+      margin: 0;
+      padding: 24px;
+    }
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(11, 22, 44, 0.08);
+      overflow: hidden;
+    }
+    .cover {
+      background: linear-gradient(135deg, #0B162C 0%, #132440 100%);
+      color: #ffffff;
+      padding: 40px 36px;
+      border-bottom: 5px solid #D4AF37;
+    }
+    .cover .tag {
+      color: #D4AF37;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .cover h1 {
+      margin: 10px 0 6px;
+      font-size: 28px;
+      color: #ffffff;
+    }
+    .cover p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi .num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #D4AF37;
+    }
+    .kpi .lbl {
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .content { padding: 30px 36px; }
+    h2 {
+      color: #0B162C;
+      border-right: 4px solid #D4AF37;
+      padding-right: 10px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 11px;
+      text-align: right;
+      vertical-align: top;
+    }
+    th {
+      background: #0B162C;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .badge-done {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .badge-pending {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .box {
+      background: #f1f5f9;
+      border-right: 4px solid #0B162C;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+    .code {
+      direction: ltr;
+      text-align: left;
+      background: #0B162C;
+      color: #2DD4BF;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="tag">GRADUATION PROJECT — DATA ANALYSIS TRACK</div>
+      <h1>FIFA World Cup Data Analytics (1930–2026)</h1>
+      <p>تقرير شرح المشروع بالكامل + ملخص ما تم إنجازه وما تبقى لإتمام التسليم النهائي</p>
+      <div class="kpis">
+        <div class="kpi"><div class="num">23</div><div class="lbl">بطولة كأس عالم (1930–2026)</div></div>
+        <div class="kpi"><div class="num">1,068</div><div class="lbl">مباراة رسمية</div></div>
+        <div class="kpi"><div class="num">3,028</div><div class="lbl">هدف مسجّل</div></div>
+        <div class="kpi"><div class="num">90</div><div class="lbl">منتخب مشارك</div></div>
+        <div class="kpi"><div class="num">9,406</div><div class="lbl">لاعب</div></div>
+        <div class="kpi"><div class="num">209</div><div class="lbl">ملعب</div></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>1. شرح فكرة المشروع ومسار العمل (Project Overview &amp; Workflow)</h2>
+      <p>
+        المشروع عبارة عن مشروع تخرج متكامل في <strong>تحليل البيانات (End-to-End Data Analytics)</strong>
+        يحلل تاريخ بطولة كأس العالم للرجال من أول نسخة في <strong>أوروجواي 1930</strong> حتى نسخة
+        <strong>أمريكا الشمالية 2026</strong> باستخدام 10 جداول علائقية مترابطة، وبسياسة صارمة
+        (<strong>Zero-Fabrication Policy</strong>) تمنع تلفيق أي أرقام أو تعويض بيانات تاريخية مفقودة بقيم وهمية.
+      </p>
+      <div class="box">
+        <strong>الأدوات ومسار البيانات:</strong><br/>
+        <strong>Excel</strong> (فحص وتنظيف وتقارير جودة) ←
+        <strong>SQL / SQLite</strong> (تصميم قاعدة بيانات علائقية + 20 سؤال تحليلي + Views) ←
+        <strong>Python</strong> (تحليل إحصائي SciPy + Cross-Validation + 9 رسومات + 9 Notebooks) ←
+        <strong>Power BI</strong> (داشبورد تفاعلي من 5 صفحات + 28 معادلة DAX).
+      </div>
+
+      <h2>2. الأسئلة التحليلية الـ 20 التي يجيب عنها المشروع</h2>
+      <ul>
+        <li><strong>تاريخ البطولة (Q1–Q4, Q11):</strong> تطور عدد المنتخبات (من 13 إلى 48)، أكثر الدول استضافة (مع فصل الاستضافة المشتركة)، تطور معدل الأهداف في المباراة، وأعلى وأقل النسخ تهديفاً.</li>
+        <li><strong>أداء المنتخبات (Q5–Q10):</strong> أكثر المنتخبات فوزاً، أعلى نسب فوز (بشرط 10 مباريات على الأقل)، أكثر المنتخبات تسجيلاً، مقارنة أداء الدولة المستضيفة بغير المستضيفة (مع اختبار Chi-Square الإحصائي)، أقوى فارق أهداف، وتطور أداء المنتخبات الكبرى عبر الزمن.</li>
+        <li><strong>المباريات والأهداف (Q12–Q14):</strong> أكثر الأدوار تهديفاً، توزيع النتائج (فوز/تعادل/خسارة)، ونسبة المباريات التي وصلت لوقت إضافي أو ركلات ترجيح (39 مباراة).</li>
+        <li><strong>إحصائيات اللاعبين (Q15–Q18):</strong> الهدافون التاريخيون (باستثناء الأهداف العكسية)، الأكثر مشاركة (1970–2026)، معدل الأهداف لكل مشاركة (بحد أدنى 5 مشاركات)، وتوزيع أعمار اللاعبين.</li>
+        <li><strong>الملاعب والحضور الجماهيري (Q19–Q20):</strong> أكثر الملاعب استضافة للمباريات، وتوزيع الحضور الجماهيري حسب الأدوار في نسخة 2026 فقط.</li>
+      </ul>
+
+      <h2>3. جدول حالة الإنجاز — ما تم إنجازه وما تبقى</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المرحلة</th>
+            <th>الوصف والمخرجات</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 1: Data Discovery</strong></td>
+            <td>فحص الـ 10 ملفات الأصلية في <code>Data/Original/</code> بدون تعديل وتوثيق قيود التغطية التاريخية.</td>
+            <td><span class="badge-done">مكتمل 100%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2: Project Design</strong></td>
+            <td>كتابة <code>Documentation/Methodology.md</code> (النطاق، معادلات المؤشرات، خطة التنظيف، والـ 20 سؤال).</td>
+            <td><span class="badge-done">مكتمل 100%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3: Excel &amp; Cleaning</strong></td>
+            <td>تشغيل <code>clean_data.py</code> وتوليد الـ 10 ملفات المنضفة في <code>Data/Cleaned/</code> + <code>FIFA_Data_Preparation.xlsx</code> + <code>Data_Quality_Report.xlsx</code> + <code>Data_Dictionary.xlsx</code> (إزالة 417 تكرار وتوحيد النصوص).</td>
+            <td><span class="badge-done">مكتمل 100%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 4: SQL Database</strong></td>
+            <td>بناء <code>SQL/Database/fifa_world_cup.db</code> من الـ 11 سكريبت، نجح التحقق بنسبة 100% (<code>score_mismatch_count = 0</code>، <code>0 FK violations</code>)، تصدير <code>SQL/Results/*.csv</code>، ورسم <code>Documentation/ERD.png</code>.</td>
+            <td><span class="badge-done">مكتمل 100%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 5: Python &amp; Notebooks</strong></td>
+            <td>كتابة الـ 9 Notebooks (<code>01_Data_Inspection</code> إلى <code>09_Final_Insights</code>) وسكريبت <code>run_analysis_and_charts.py</code>، وتوليد أول رسمتين (01، 02).</td>
+            <td><span class="badge-pending">باقي إعادة تشغيل run_all.py</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 6: Power BI Dashboard</strong></td>
+            <td>تجهيز الثيم (<code>FIFA_WorldCup_Theme.json</code>)، تحميل الـ 10 جداول، إصلاح العناوين، تطبيق 28 معادلة DAX عبر TMDL View، وربط الجداول.</td>
+            <td><span class="badge-pending">باقي رسم الـ 5 صفحات وحفظ .pbix</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 7: Final Report &amp; GitHub</strong></td>
+            <td>كتابة <code>README.md</code> كامل وسكريبت <code>generate_report.py</code> لتوليد تقرير الـ 18 قسم (<code>Report/Final_Report.pdf</code>).</td>
+            <td><span class="badge-pending">باقي توليد Final_Report.pdf والرفع على GitHub</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. قيود البيانات الموثقة (Data Limitations)</h2>
+      <ul>
+        <li>مشاركات اللاعبين (<code>Player_Appearances</code>) متاحة لفترة <strong>1970–2026</strong> فقط (1930–1966 غير متوفرة).</li>
+        <li>الحضور الجماهيري (<code>attendance</code>) متاح لنسخة <strong>2026 فقط</strong> (104 مباريات)، والسنوات 1930–2022 تبقى <code>NULL</code>.</li>
+        <li>بيانات المدن والدول والسعة غير متوفرة لملاعب نسخة 2026 الـ 16 (<code>S26-*</code>)، وعمود <code>penalty</code> في جدول الأهداف <code>NULL</code> لنسخة 2026.</li>
+        <li>79 لاعباً بدون تاريخ ميلاد (<code>birth_date = NULL</code>) ويُستثنون تلقائياً من حساب متوسط العمر دون تلفيق.</li>
+      </ul>
+
+      <h2>5. الخطوات المتبقية بالضبط لتقفيل المشروع 100%</h2>
+      <p><strong>الخطوة 1 (10 ثواني):</strong> تشغيل الأمر ده في PowerShell لتوليد باقي الرسومات (03–09) وتقرير <code>Report/Final_Report.pdf</code>:</p>
+      <div class="code">cd "C:\Users\MSiv\Downloads\Nti project\Nti project"&#10;python run_all.py</div>
+      <p><strong>الخطوة 2 (10–15 دقيقة):</strong> في Power BI Desktop، رص الـ Charts على الـ 5 صفحات (<code>Overview</code>، <code>Team Performance</code>، <code>Player Statistics</code>، <code>Match &amp; Goal Analysis</code>، <code>Stadium &amp; Attendance</code>) حسب <code>Dashboard_Specification.md</code> واحفظ الملف باسم <code>PowerBI/Dashboard/FIFA_World_Cup_Dashboard.pbix</code>.</p>
+      <p><strong>الخطوة 3 (دقيقة واحدة):</strong> رفع المشروع بالكامل على GitHub باستخدام أوامر <code>git add .</code> و <code>git commit</code> و <code>git push</code>.</p>
+    </div>
+
+    <div class="footer">
+      FIFA World Cup Data Analytics (1930–2026) — Project Overview &amp; Status Summary
+    </div>
+  </div>
+</body>
+</html>

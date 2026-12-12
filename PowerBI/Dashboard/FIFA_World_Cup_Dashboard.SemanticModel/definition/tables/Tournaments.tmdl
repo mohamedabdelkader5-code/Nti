@@ -1,0 +1,89 @@
+table Tournaments
+	lineageTag: dc658cd6-cf61-4925-8829-fb7ebb2e6cad
+
+	column tournament_id
+		dataType: string
+		lineageTag: f3a9767e-3e6e-4a76-91d7-cf572de1ef04
+		summarizeBy: none
+		sourceColumn: tournament_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 40be5bf7-c53b-405f-8c7e-3d5308314dfd
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 317c4243-8ba9-4756-8e53-cc39debbedee
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 527f7d06-9ceb-4f93-8cbb-a65c128d5268
+			defaultHierarchy: LocalDateTable_16644d37-f9e2-4122-8639-4c33ba333980.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 06165e5d-0f3c-4369-84e2-4acb2324af7e
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 85bbf24f-5723-4c06-bf95-6a6c554d3fbd
+			defaultHierarchy: LocalDateTable_c4f8fa27-6aec-4f80-b5a7-7886d7334775.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column host_country
+		dataType: string
+		lineageTag: ef54a19c-c127-465c-91c6-1e9c9ece2cdd
+		summarizeBy: none
+		sourceColumn: host_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column winner
+		dataType: string
+		lineageTag: 9cd8c785-fa71-48ac-836f-c840e0a3ee19
+		summarizeBy: none
+		sourceColumn: winner
+
+		annotation SummarizationSetBy = Automatic
+
+	column count_teams
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a8ea378-026a-4b1c-8903-13b28ff0697a
+		summarizeBy: sum
+		sourceColumn: count_teams
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tournaments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Tournaments.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tournament_id", type text}, {"year", Int64.Type}, {"start_date", type date}, {"end_date", type date}, {"host_country", type text}, {"winner", type text}, {"count_teams", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

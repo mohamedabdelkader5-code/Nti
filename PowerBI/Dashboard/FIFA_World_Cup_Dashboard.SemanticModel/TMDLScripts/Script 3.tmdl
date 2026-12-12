@@ -1,0 +1,1417 @@
+createOrReplace
+
+	model Model
+		culture: en-US
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-US
+		valueFilterBehavior: independent
+		dataAccessOptions
+			legacyRedirects
+			returnErrorValuesAsNull
+
+		table Goals
+			lineageTag: fe572f94-3b3f-45c7-a7bc-229a29ca35c1
+
+			column goal_id
+				dataType: string
+				lineageTag: b2ac5aed-21f4-48af-9fcd-6424439a2cc6
+				summarizeBy: none
+				sourceColumn: goal_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column match_id
+				dataType: string
+				lineageTag: ba90ddfd-702d-4c3a-b389-c64de5bfd2da
+				summarizeBy: none
+				sourceColumn: match_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column team_id
+				dataType: string
+				lineageTag: 1f4ba04d-a2c4-4cf8-83e4-873bd0795592
+				summarizeBy: none
+				sourceColumn: team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column player_id
+				dataType: string
+				lineageTag: 401b1d1f-4cbe-470c-9b96-fafb8cf3d0eb
+				summarizeBy: none
+				sourceColumn: player_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column player_team_id
+				dataType: string
+				lineageTag: d54eb05b-64e3-461f-a743-fe26cdd36d26
+				summarizeBy: none
+				sourceColumn: player_team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column minute_label
+				dataType: string
+				lineageTag: 22b13c40-f783-4967-976a-c89042da7461
+				summarizeBy: none
+				sourceColumn: minute_label
+
+				annotation SummarizationSetBy = Automatic
+
+			column own_goal
+				dataType: int64
+				formatString: 0
+				lineageTag: 10f79d5a-1bbd-435d-bb55-bbcca9bde295
+				summarizeBy: sum
+				sourceColumn: own_goal
+
+				annotation SummarizationSetBy = Automatic
+
+			column penalty
+				dataType: int64
+				formatString: 0
+				lineageTag: 07d79463-63ee-4f3e-9d4c-b086456792c8
+				summarizeBy: sum
+				sourceColumn: penalty
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Goals = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Goals.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"goal_id", type text}, {"match_id", type text}, {"team_id", type text}, {"player_id", type text}, {"player_team_id", type text}, {"minute_label", type text}, {"own_goal", Int64.Type}, {"penalty", Int64.Type}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+		table Matches
+			lineageTag: c1ddf842-7ea8-457b-b651-5f9a427f0460
+
+			column match_id
+				dataType: string
+				lineageTag: 7976237e-848c-4e66-834a-c29fb492cb22
+				summarizeBy: none
+				sourceColumn: match_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column tournament_id
+				dataType: string
+				lineageTag: 7bb5f898-27c8-41f9-8340-adb4e292e8cc
+				summarizeBy: none
+				sourceColumn: tournament_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column match_date
+				dataType: dateTime
+				formatString: Long Date
+				lineageTag: 1a821bcb-6dd7-4608-8803-3d7ed2e46da2
+				summarizeBy: none
+				sourceColumn: match_date
+
+				variation Variation
+					isDefault
+					relationship: dbd5f841-cd8e-4ca9-94d5-29a00a336c9c
+					defaultHierarchy: LocalDateTable_1d2e19e8-2702-430c-bca4-bfdc04c5dbc4.'Date Hierarchy'
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation UnderlyingDateTimeDataType = Date
+
+			column stage_name
+				dataType: string
+				lineageTag: 003af396-e367-455a-abe2-e84ea145ea61
+				summarizeBy: none
+				sourceColumn: stage_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column group_name
+				dataType: string
+				lineageTag: 35cc7c07-e265-4178-aca3-b7c5a76422b0
+				summarizeBy: none
+				sourceColumn: group_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column stadium_id
+				dataType: string
+				lineageTag: 60bc6a80-ecc4-4ace-b81f-8472731f78d3
+				summarizeBy: none
+				sourceColumn: stadium_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column home_team_id
+				dataType: string
+				lineageTag: f5306639-0ee4-45b8-801d-5292555e7d8f
+				summarizeBy: none
+				sourceColumn: home_team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column away_team_id
+				dataType: string
+				lineageTag: 70b651b5-dece-4b16-b581-aaa337348d37
+				summarizeBy: none
+				sourceColumn: away_team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column home_team_score
+				dataType: int64
+				formatString: 0
+				lineageTag: b5d72a66-c00b-4cb1-8b7a-ccde44f8133d
+				summarizeBy: sum
+				sourceColumn: home_team_score
+
+				annotation SummarizationSetBy = Automatic
+
+			column away_team_score
+				dataType: int64
+				formatString: 0
+				lineageTag: d46c6d1c-868d-4068-b6e4-fd8a32db87ee
+				summarizeBy: sum
+				sourceColumn: away_team_score
+
+				annotation SummarizationSetBy = Automatic
+
+			column home_team_score_penalties
+				dataType: string
+				lineageTag: 15b6b278-f6f1-4919-9171-b850eb474e23
+				summarizeBy: none
+				sourceColumn: home_team_score_penalties
+
+				annotation SummarizationSetBy = Automatic
+
+			column away_team_score_penalties
+				dataType: string
+				lineageTag: b56c0206-22b4-4f56-a8d1-9e1c13f6c177
+				summarizeBy: none
+				sourceColumn: away_team_score_penalties
+
+				annotation SummarizationSetBy = Automatic
+
+			column penalty_shootout
+				dataType: int64
+				formatString: 0
+				lineageTag: f7d640d6-9bbb-4e63-9d80-d9caa0222dae
+				summarizeBy: sum
+				sourceColumn: penalty_shootout
+
+				annotation SummarizationSetBy = Automatic
+
+			column extra_time
+				dataType: int64
+				formatString: 0
+				lineageTag: 1939d5fe-76cb-4f8a-a0c2-cd194599dbb4
+				summarizeBy: sum
+				sourceColumn: extra_time
+
+				annotation SummarizationSetBy = Automatic
+
+			column attendance
+				dataType: string
+				lineageTag: ed65b08f-41f9-4b6d-98ec-3bca2ff1077f
+				summarizeBy: none
+				sourceColumn: attendance
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Matches = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Matches.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", type text}, {"tournament_id", type text}, {"match_date", type date}, {"stage_name", type text}, {"group_name", type text}, {"stadium_id", type text}, {"home_team_id", type text}, {"away_team_id", type text}, {"home_team_score", Int64.Type}, {"away_team_score", Int64.Type}, {"home_team_score_penalties", type text}, {"away_team_score_penalties", type text}, {"penalty_shootout", Int64.Type}, {"extra_time", Int64.Type}, {"attendance", type text}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+		table DateTableTemplate_c53661f7-2919-4ae8-a93e-0afeaf04bf41
+			isHidden
+			isPrivate
+			lineageTag: 2725ef14-6817-462f-b8d5-d7baf52eef0c
+
+			column Date
+				dataType: dateTime
+				isHidden
+				formatString: General Date
+				lineageTag: d992555f-9501-48e8-8737-f8aff072fd04
+				dataCategory: PaddedDateTableDates
+				summarizeBy: none
+				isNameInferred
+				sourceColumn: [Date]
+
+				annotation SummarizationSetBy = User
+
+			column Year = YEAR([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 5c89afe4-201c-452b-86ac-89e045c7400e
+				dataCategory: Years
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Year
+
+			column MonthNo = MONTH([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 29fd3751-3021-48f6-9934-292b875f0104
+				dataCategory: MonthOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = MonthNumber
+
+			column Month = FORMAT([Date], "MMMM")
+				dataType: string
+				isHidden
+				lineageTag: 82395f67-043c-4ce9-a064-568006c5f148
+				dataCategory: Months
+				summarizeBy: none
+				sortByColumn: MonthNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Month
+
+			column QuarterNo = INT(([MonthNo] + 2) / 3)
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 38965d65-7cfc-48cc-90b8-bdfdcc4af5d7
+				dataCategory: QuarterOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = QuarterNumber
+
+			column Quarter = "Qtr " & [QuarterNo]
+				dataType: string
+				isHidden
+				lineageTag: 6a15701a-144b-4adc-8931-f8d7bbae9956
+				dataCategory: Quarters
+				summarizeBy: none
+				sortByColumn: QuarterNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Quarter
+
+			column Day = DAY([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 8c5812f6-468e-4fb6-90fe-92809646a62d
+				dataCategory: DayOfMonth
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Day
+
+			hierarchy 'Date Hierarchy'
+				lineageTag: 97883b9d-ea4f-4107-b5d7-5b8e94ec2011
+
+				level Year
+					lineageTag: 2f4ab565-f4b3-450d-a425-d4d92d394752
+					column: Year
+
+				level Quarter
+					lineageTag: 09096b06-4a97-4e72-bc04-8e4608504a48
+					column: Quarter
+
+				level Month
+					lineageTag: a1cb407f-e039-44c3-914c-14278a86e9ec
+					column: Month
+
+				level Day
+					lineageTag: 4d3eef59-a734-4e3c-ab68-19d191528fe8
+					column: Day
+
+				annotation TemplateId = DateHierarchy
+
+			partition DateTableTemplate_c53661f7-2919-4ae8-a93e-0afeaf04bf41 = calculated
+				mode: import
+				source = Calendar(Date(2015,1,1), Date(2015,1,1))
+
+			annotation __PBI_TemplateDateTable = true
+
+			annotation DefaultItem = DateHierarchy
+
+		table LocalDateTable_1d2e19e8-2702-430c-bca4-bfdc04c5dbc4
+			isHidden
+			showAsVariationsOnly
+			lineageTag: ab9952ee-bfa7-4464-bcb6-067284bd32a1
+
+			column Date
+				dataType: dateTime
+				isHidden
+				formatString: General Date
+				lineageTag: 7f0e0e6f-2aae-4fb2-9326-c53589d77176
+				dataCategory: PaddedDateTableDates
+				summarizeBy: none
+				isNameInferred
+				sourceColumn: [Date]
+
+				annotation SummarizationSetBy = User
+
+			column Year = YEAR([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: daf172e6-fc22-4e03-8cbc-d919337013bd
+				dataCategory: Years
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Year
+
+			column MonthNo = MONTH([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 82ccbdeb-8fc8-4ed4-8ac0-8a29730d3108
+				dataCategory: MonthOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = MonthNumber
+
+			column Month = FORMAT([Date], "MMMM")
+				dataType: string
+				isHidden
+				lineageTag: 8306b61e-a13f-4cf3-9596-ca2aad70b8e9
+				dataCategory: Months
+				summarizeBy: none
+				sortByColumn: MonthNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Month
+
+			column QuarterNo = INT(([MonthNo] + 2) / 3)
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 55507036-aa85-4321-9366-529ecd330b65
+				dataCategory: QuarterOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = QuarterNumber
+
+			column Quarter = "Qtr " & [QuarterNo]
+				dataType: string
+				isHidden
+				lineageTag: 586bf123-d05d-4954-b438-560e96bb0a6e
+				dataCategory: Quarters
+				summarizeBy: none
+				sortByColumn: QuarterNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Quarter
+
+			column Day = DAY([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: de214ad2-d18e-4fde-99d6-6e3d44273b59
+				dataCategory: DayOfMonth
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Day
+
+			hierarchy 'Date Hierarchy'
+				lineageTag: 66b1ab9e-5d85-4850-8b4a-11e80a983bc5
+
+				level Year
+					lineageTag: 9bdc32f1-e594-464d-a8fd-92510ddf28aa
+					column: Year
+
+				level Quarter
+					lineageTag: b7127e8d-b883-46ee-a486-b863b8f61bc8
+					column: Quarter
+
+				level Month
+					lineageTag: 25ea8ed8-0306-4349-86e0-2e5a28ae218b
+					column: Month
+
+				level Day
+					lineageTag: 3d5e98a5-4142-4a5b-b67e-875eca081b55
+					column: Day
+
+				annotation TemplateId = DateHierarchy
+
+			partition LocalDateTable_1d2e19e8-2702-430c-bca4-bfdc04c5dbc4 = calculated
+				mode: import
+				source = Calendar(Date(Year(MIN('Matches'[match_date])), 1, 1), Date(Year(MAX('Matches'[match_date])), 12, 31))
+
+			annotation __PBI_LocalDateTable = true
+
+		table Participations
+			lineageTag: b8752b1c-3179-4080-a012-f523d7e7b4f6
+
+			column tournament_id
+				dataType: string
+				lineageTag: 72caac00-1ffd-4a91-b729-ff71aebd7f35
+				summarizeBy: none
+				sourceColumn: tournament_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column team_id
+				dataType: string
+				lineageTag: 95cf056d-bcca-41f3-9cb8-e29c80686d96
+				summarizeBy: none
+				sourceColumn: team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Participations = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Participations.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tournament_id", type text}, {"team_id", type text}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+			annotation PBI_NavigationStepName = Navigation
+
+		table Player_Appearances
+			lineageTag: 903dfbe3-7f18-4f67-a6ea-ea113ba987e6
+
+			column appearance_id
+				dataType: string
+				lineageTag: 2a398277-c74f-45b8-b07e-47cfef144232
+				summarizeBy: none
+				sourceColumn: appearance_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column match_id
+				dataType: string
+				lineageTag: a6a66e8f-e20a-4d9a-a059-39f11f95fdbb
+				summarizeBy: none
+				sourceColumn: match_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column team_id
+				dataType: string
+				lineageTag: e0353dcf-7f95-4504-9d7f-1335aad08251
+				summarizeBy: none
+				sourceColumn: team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column player_id
+				dataType: string
+				lineageTag: f7621e2c-e4ae-44ad-9a68-9e88dd702dd1
+				summarizeBy: none
+				sourceColumn: player_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column shirt_number
+				dataType: int64
+				formatString: 0
+				lineageTag: 09649295-6196-4e6f-96c7-f7c177f28d21
+				summarizeBy: sum
+				sourceColumn: shirt_number
+
+				annotation SummarizationSetBy = Automatic
+
+			column position_name
+				dataType: string
+				lineageTag: ade90358-2422-4e33-8674-57f1531887b4
+				summarizeBy: none
+				sourceColumn: position_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column starter
+				dataType: int64
+				formatString: 0
+				lineageTag: cb8fa637-b0a5-4532-96ec-08a6e9217c80
+				summarizeBy: sum
+				sourceColumn: starter
+
+				annotation SummarizationSetBy = Automatic
+
+			column substitute
+				dataType: int64
+				formatString: 0
+				lineageTag: 12449d93-02e2-4809-bf97-9f6d8c4a2e6b
+				summarizeBy: sum
+				sourceColumn: substitute
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Player_Appearances = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Player_Appearances.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"appearance_id", type text}, {"match_id", type text}, {"team_id", type text}, {"player_id", type text}, {"shirt_number", Int64.Type}, {"position_name", type text}, {"starter", Int64.Type}, {"substitute", Int64.Type}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+		table Players
+			lineageTag: e88d2536-66a2-4a49-b00c-15237c33edf9
+
+			column player_id
+				dataType: string
+				lineageTag: 6f9cac13-9b32-450a-9cca-b0bb03bd13aa
+				summarizeBy: none
+				sourceColumn: player_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column player_name
+				dataType: string
+				lineageTag: 6fccac12-ab7d-4140-9500-883dbd3c1f9b
+				summarizeBy: none
+				sourceColumn: player_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column birth_date
+				dataType: string
+				lineageTag: 67242dab-9c07-4a9a-bbae-a5d6e57f4f6b
+				summarizeBy: none
+				sourceColumn: birth_date
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Players = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Players.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+						    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+						    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+						    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"player_id", type text}, {"player_name", type text}, {"birth_date", type text}})
+						in
+						    #"Changed Type1"
+
+			annotation PBI_ResultType = Table
+
+			annotation PBI_NavigationStepName = Navigation
+
+		table Squads
+			lineageTag: 830dd125-9885-4a8a-89fd-ca72459a295e
+
+			column tournament_id
+				dataType: string
+				lineageTag: a2fc2c0c-220d-48fa-bc68-6e40ef6dcd38
+				summarizeBy: none
+				sourceColumn: tournament_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column team_id
+				dataType: string
+				lineageTag: ed3bebbb-1875-4e6c-8baf-d071f9864054
+				summarizeBy: none
+				sourceColumn: team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column player_id
+				dataType: string
+				lineageTag: 68337f25-9d6a-440b-9371-e77fe2dff393
+				summarizeBy: none
+				sourceColumn: player_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column shirt_number
+				dataType: int64
+				formatString: 0
+				lineageTag: 3d1aae26-6fb2-45e2-9297-a1941a8cb430
+				summarizeBy: sum
+				sourceColumn: shirt_number
+
+				annotation SummarizationSetBy = Automatic
+
+			column position_name
+				dataType: string
+				lineageTag: e59846e8-575b-40d9-bfa8-42296f4cec6b
+				summarizeBy: none
+				sourceColumn: position_name
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Squads = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Squads.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tournament_id", type text}, {"team_id", type text}, {"player_id", type text}, {"shirt_number", Int64.Type}, {"position_name", type text}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+		table Stadiums
+			lineageTag: 8c017cc6-fe72-407c-8a76-2e2fba59c7b0
+
+			column stadium_id
+				dataType: string
+				lineageTag: 75dcdb79-2b2e-4827-945a-a215b6fa845b
+				summarizeBy: none
+				sourceColumn: stadium_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column stadium_name
+				dataType: string
+				lineageTag: 96e430b0-1cf2-49b7-893c-726fc7ae985b
+				summarizeBy: none
+				sourceColumn: stadium_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column city_name
+				dataType: string
+				lineageTag: 2b6cf5c0-6cef-4d7a-b8b9-478c218b2b63
+				summarizeBy: none
+				sourceColumn: city_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column country_name
+				dataType: string
+				lineageTag: a167d32f-7081-45cd-b907-2dd18e0afef5
+				summarizeBy: none
+				sourceColumn: country_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column stadium_capacity
+				dataType: int64
+				formatString: 0
+				lineageTag: e3b9308b-53ba-43d4-928c-aab837eb11e4
+				summarizeBy: none
+				sourceColumn: stadium_capacity
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Stadiums = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Stadiums.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"stadium_id", type text}, {"stadium_name", type text}, {"city_name", type text}, {"country_name", type text}, {"stadium_capacity", Int64.Type}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+		table Team_Matches
+			lineageTag: 916c1935-0841-494c-ad5f-f4ec32670c6a
+
+			column match_id
+				dataType: string
+				lineageTag: 0144ec17-07d4-4a6f-8c59-fcf9233debaa
+				summarizeBy: none
+				sourceColumn: match_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column team_id
+				dataType: string
+				lineageTag: 5cc5f986-fd60-43a0-bc20-98baeca1672e
+				summarizeBy: none
+				sourceColumn: team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column opponent_id
+				dataType: string
+				lineageTag: 39c32640-47b8-4698-94b1-0965ee4308f0
+				summarizeBy: none
+				sourceColumn: opponent_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column side
+				dataType: string
+				lineageTag: 7cc535fc-9f7e-45c7-9407-b4e8e25980db
+				summarizeBy: none
+				sourceColumn: side
+
+				annotation SummarizationSetBy = Automatic
+
+			column goals_for
+				dataType: int64
+				formatString: 0
+				lineageTag: f56e6a31-076e-4470-b3d9-410d757d3a1e
+				summarizeBy: sum
+				sourceColumn: goals_for
+
+				annotation SummarizationSetBy = Automatic
+
+			column goals_against
+				dataType: int64
+				formatString: 0
+				lineageTag: 4056f1af-099b-4786-9fb0-ef6bb91782f4
+				summarizeBy: sum
+				sourceColumn: goals_against
+
+				annotation SummarizationSetBy = Automatic
+
+			column penalties_for
+				dataType: string
+				lineageTag: 84b4c398-f55b-4d57-81a0-f68339e51b19
+				summarizeBy: none
+				sourceColumn: penalties_for
+
+				annotation SummarizationSetBy = Automatic
+
+			column penalties_against
+				dataType: string
+				lineageTag: 7649ff25-033c-4658-ac0a-d589b4fdcbb4
+				summarizeBy: none
+				sourceColumn: penalties_against
+
+				annotation SummarizationSetBy = Automatic
+
+			column result
+				dataType: string
+				lineageTag: cfcc091c-8abe-425f-b23d-b5559a652c5d
+				summarizeBy: none
+				sourceColumn: result
+
+				annotation SummarizationSetBy = Automatic
+
+			column shootout_result
+				dataType: string
+				lineageTag: e70bd88c-2d31-4341-8cd9-768989116bcd
+				summarizeBy: none
+				sourceColumn: shootout_result
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Team_Matches = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Team_Matches.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", type text}, {"team_id", type text}, {"opponent_id", type text}, {"side", type text}, {"goals_for", Int64.Type}, {"goals_against", Int64.Type}, {"penalties_for", type text}, {"penalties_against", type text}, {"result", type text}, {"shootout_result", type text}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+		table Teams
+			lineageTag: 6b9ff896-4a08-42c9-b4cf-ec5b30a6fd47
+
+			column team_id
+				dataType: string
+				lineageTag: b4545ce2-090b-4f2c-ae1f-1017338081f1
+				summarizeBy: none
+				sourceColumn: team_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column team_name
+				dataType: string
+				lineageTag: e58f1279-47ff-46b7-a6e3-6bdb57b83739
+				summarizeBy: none
+				sourceColumn: team_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column team_code
+				dataType: string
+				lineageTag: cddfaff8-5355-4def-8172-174af07e90c8
+				summarizeBy: none
+				sourceColumn: team_code
+
+				annotation SummarizationSetBy = Automatic
+
+			column region_name
+				dataType: string
+				lineageTag: f5e221ee-1a65-42b9-9b46-6eb0305c786a
+				summarizeBy: none
+				sourceColumn: region_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column confederation_code
+				dataType: string
+				lineageTag: a7d7d88b-f370-4e76-bdc8-e5a215358cc9
+				summarizeBy: none
+				sourceColumn: confederation_code
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Teams = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Teams.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+						    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+						    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+						    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"team_id", type text}, {"team_name", type text}, {"team_code", type text}, {"region_name", type text}, {"confederation_code", type text}})
+						in
+						    #"Changed Type1"
+
+			annotation PBI_ResultType = Table
+
+			annotation PBI_NavigationStepName = Navigation
+
+		table Tournaments
+			lineageTag: dc658cd6-cf61-4925-8829-fb7ebb2e6cad
+
+			column tournament_id
+				dataType: string
+				lineageTag: f3a9767e-3e6e-4a76-91d7-cf572de1ef04
+				summarizeBy: none
+				sourceColumn: tournament_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column year
+				dataType: int64
+				formatString: 0
+				lineageTag: 40be5bf7-c53b-405f-8c7e-3d5308314dfd
+				summarizeBy: sum
+				sourceColumn: year
+
+				annotation SummarizationSetBy = Automatic
+
+			column start_date
+				dataType: dateTime
+				formatString: Long Date
+				lineageTag: 317c4243-8ba9-4756-8e53-cc39debbedee
+				summarizeBy: none
+				sourceColumn: start_date
+
+				variation Variation
+					isDefault
+					relationship: 527f7d06-9ceb-4f93-8cbb-a65c128d5268
+					defaultHierarchy: LocalDateTable_16644d37-f9e2-4122-8639-4c33ba333980.'Date Hierarchy'
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation UnderlyingDateTimeDataType = Date
+
+			column end_date
+				dataType: dateTime
+				formatString: Long Date
+				lineageTag: 06165e5d-0f3c-4369-84e2-4acb2324af7e
+				summarizeBy: none
+				sourceColumn: end_date
+
+				variation Variation
+					isDefault
+					relationship: 85bbf24f-5723-4c06-bf95-6a6c554d3fbd
+					defaultHierarchy: LocalDateTable_c4f8fa27-6aec-4f80-b5a7-7886d7334775.'Date Hierarchy'
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation UnderlyingDateTimeDataType = Date
+
+			column host_country
+				dataType: string
+				lineageTag: ef54a19c-c127-465c-91c6-1e9c9ece2cdd
+				summarizeBy: none
+				sourceColumn: host_country
+
+				annotation SummarizationSetBy = Automatic
+
+			column winner
+				dataType: string
+				lineageTag: 9cd8c785-fa71-48ac-836f-c840e0a3ee19
+				summarizeBy: none
+				sourceColumn: winner
+
+				annotation SummarizationSetBy = Automatic
+
+			column count_teams
+				dataType: int64
+				formatString: 0
+				lineageTag: 0a8ea378-026a-4b1c-8903-13b28ff0697a
+				summarizeBy: sum
+				sourceColumn: count_teams
+
+				annotation SummarizationSetBy = Automatic
+
+			partition Tournaments = m
+				mode: import
+				source =
+						let
+						    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Tournaments.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+						    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+						    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tournament_id", type text}, {"year", Int64.Type}, {"start_date", type date}, {"end_date", type date}, {"host_country", type text}, {"winner", type text}, {"count_teams", Int64.Type}})
+						in
+						    #"Changed Type"
+
+			annotation PBI_ResultType = Table
+
+		table LocalDateTable_16644d37-f9e2-4122-8639-4c33ba333980
+			isHidden
+			showAsVariationsOnly
+			lineageTag: adc877a3-7351-476b-ab96-dfba2b80ba56
+
+			column Date
+				dataType: dateTime
+				isHidden
+				formatString: General Date
+				lineageTag: 5dbc3785-317a-4722-8e4d-97d4f39d5904
+				dataCategory: PaddedDateTableDates
+				summarizeBy: none
+				isNameInferred
+				sourceColumn: [Date]
+
+				annotation SummarizationSetBy = User
+
+			column Year = YEAR([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 56e2bd24-9591-43f3-8f3d-6e6913a2824a
+				dataCategory: Years
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Year
+
+			column MonthNo = MONTH([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 80c1c1dd-7db3-4b1e-8492-7590661e1576
+				dataCategory: MonthOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = MonthNumber
+
+			column Month = FORMAT([Date], "MMMM")
+				dataType: string
+				isHidden
+				lineageTag: cd93850e-adc6-4fb1-89bc-aad004a59c88
+				dataCategory: Months
+				summarizeBy: none
+				sortByColumn: MonthNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Month
+
+			column QuarterNo = INT(([MonthNo] + 2) / 3)
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: d5774e5a-084f-4941-b718-23d3c9376ce3
+				dataCategory: QuarterOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = QuarterNumber
+
+			column Quarter = "Qtr " & [QuarterNo]
+				dataType: string
+				isHidden
+				lineageTag: 610036c4-152f-4ae8-8d95-99feca66bc8e
+				dataCategory: Quarters
+				summarizeBy: none
+				sortByColumn: QuarterNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Quarter
+
+			column Day = DAY([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: caa6d47e-e0a3-40f1-8c92-be090159c3ac
+				dataCategory: DayOfMonth
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Day
+
+			hierarchy 'Date Hierarchy'
+				lineageTag: 14044aef-1dcd-4170-9b25-81cb6bbf0328
+
+				level Year
+					lineageTag: 81624926-2175-4059-9227-f207e95f7e06
+					column: Year
+
+				level Quarter
+					lineageTag: 91bd0bae-93fb-469d-9ffb-18e7fe26dd8f
+					column: Quarter
+
+				level Month
+					lineageTag: 0740f50d-bb1b-44c6-bfdc-71d9f25279cb
+					column: Month
+
+				level Day
+					lineageTag: e788968e-e7a6-47bc-a6c0-7bebb3d8c832
+					column: Day
+
+				annotation TemplateId = DateHierarchy
+
+			partition LocalDateTable_16644d37-f9e2-4122-8639-4c33ba333980 = calculated
+				mode: import
+				source = Calendar(Date(Year(MIN('Tournaments'[start_date])), 1, 1), Date(Year(MAX('Tournaments'[start_date])), 12, 31))
+
+			annotation __PBI_LocalDateTable = true
+
+		table LocalDateTable_c4f8fa27-6aec-4f80-b5a7-7886d7334775
+			isHidden
+			showAsVariationsOnly
+			lineageTag: 2f89e00d-b649-4a67-9167-956078799872
+
+			column Date
+				dataType: dateTime
+				isHidden
+				formatString: General Date
+				lineageTag: 30e979c8-84be-48f9-8032-8ea1fd37a44c
+				dataCategory: PaddedDateTableDates
+				summarizeBy: none
+				isNameInferred
+				sourceColumn: [Date]
+
+				annotation SummarizationSetBy = User
+
+			column Year = YEAR([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: c3b5c75a-114c-402b-b213-ea0dfdf17acf
+				dataCategory: Years
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Year
+
+			column MonthNo = MONTH([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 74795991-d112-421d-be17-8ba2e5c132b3
+				dataCategory: MonthOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = MonthNumber
+
+			column Month = FORMAT([Date], "MMMM")
+				dataType: string
+				isHidden
+				lineageTag: 3700d2a4-99ef-49d1-a163-973089c48f5e
+				dataCategory: Months
+				summarizeBy: none
+				sortByColumn: MonthNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Month
+
+			column QuarterNo = INT(([MonthNo] + 2) / 3)
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 567ed6a0-3d53-4c3b-b66c-e0d601017102
+				dataCategory: QuarterOfYear
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = QuarterNumber
+
+			column Quarter = "Qtr " & [QuarterNo]
+				dataType: string
+				isHidden
+				lineageTag: c30d60a4-8651-4357-a115-ebb6446a9724
+				dataCategory: Quarters
+				summarizeBy: none
+				sortByColumn: QuarterNo
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Quarter
+
+			column Day = DAY([Date])
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: caa1246e-2d47-4cf5-97e6-b10f3663669a
+				dataCategory: DayOfMonth
+				summarizeBy: none
+
+				annotation SummarizationSetBy = User
+
+				annotation TemplateId = Day
+
+			hierarchy 'Date Hierarchy'
+				lineageTag: 05e40214-892c-459f-9adc-af59dafb7c3d
+
+				level Year
+					lineageTag: 849017ec-c64b-4790-a044-6d009bb030e8
+					column: Year
+
+				level Quarter
+					lineageTag: a019a857-fc6a-41d7-a2d9-32b8741fdb3f
+					column: Quarter
+
+				level Month
+					lineageTag: d7bd6785-a47f-4ed7-87c1-a8e9dc5bc106
+					column: Month
+
+				level Day
+					lineageTag: 1a34fe19-240a-4db3-98f4-8e67e424ba50
+					column: Day
+
+				annotation TemplateId = DateHierarchy
+
+			partition LocalDateTable_c4f8fa27-6aec-4f80-b5a7-7886d7334775 = calculated
+				mode: import
+				source = Calendar(Date(Year(MIN('Tournaments'[end_date])), 1, 1), Date(Year(MAX('Tournaments'[end_date])), 12, 31))
+
+			annotation __PBI_LocalDateTable = true
+
+		table _Measures
+			lineageTag: 3d52f51b-9647-419f-b9f2-975f537e64db
+
+			measure 'Total Tournaments' = DISTINCTCOUNT(Tournaments[tournament_id])
+				formatString: #,0
+				lineageTag: 8f52ba9d-0cb2-4229-88c3-4c6cd37976dd
+
+			measure 'Total Matches' = DISTINCTCOUNT(Matches[match_id])
+				formatString: #,0
+				lineageTag: 9f09740d-2bc6-42f7-8a19-1616a170e758
+
+			measure 'Total Goals' = SUMX(Matches, Matches[home_team_score] + Matches[away_team_score])
+				formatString: #,0
+				lineageTag: d8d7e3fd-a683-4a42-bfc1-bc70484ac1d2
+
+			measure 'Average Goals per Match' = DIVIDE([Total Goals], [Total Matches], 0)
+				formatString: 0.00
+				lineageTag: 971940bc-7115-40d9-a0cf-fbc9d3030a2b
+
+			measure 'Total Teams' = DISTINCTCOUNT(Participations[team_id])
+				formatString: #,0
+				lineageTag: e4bb4252-23f4-4c6d-8f6d-8f7624cc36d2
+
+			measure 'Total Participations' = COUNTROWS(Participations)
+				formatString: #,0
+				lineageTag: 93033846-1696-4691-8341-4769202f690b
+
+			measure 'Total Players' = DISTINCTCOUNT(Players[player_id])
+				formatString: #,0
+				lineageTag: 44a2efb6-acc8-4f13-b00d-cb9971a9cc9a
+
+			measure 'Team Matches Played' = COUNTROWS(Team_Matches)
+				formatString: #,0
+				lineageTag: fb3ab9ef-445c-462b-bf7a-fdc5b9dbcc7f
+
+			measure 'Team Wins' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Win")
+				formatString: #,0
+				lineageTag: 41131f5f-65eb-4a51-93f3-fd88e8d8258c
+
+			measure 'Team Draws' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Draw")
+				formatString: #,0
+				lineageTag: 473494c4-0751-4d5c-9e8b-1db21ab0e108
+
+			measure 'Team Losses' = CALCULATE(COUNTROWS(Team_Matches), Team_Matches[result] = "Loss")
+				formatString: #,0
+				lineageTag: 089e81d0-efdf-42cd-80e3-b054bc2cecd2
+
+			measure 'Team Win Rate %' = DIVIDE([Team Wins], [Team Matches Played], 0) * 100
+				formatString: 0.00
+				lineageTag: c2971d9c-861e-4aee-b57a-392052006096
+
+			measure 'Team Goals For' = SUM(Team_Matches[goals_for])
+				formatString: #,0
+				lineageTag: 7ea91217-7f65-4288-9e60-96ee3233e6d2
+
+			measure 'Team Goals Against' = SUM(Team_Matches[goals_against])
+				formatString: #,0
+				lineageTag: f7d5af18-67af-4f1a-933d-f2531c771403
+
+			measure 'Team Goal Difference' = [Team Goals For] - [Team Goals Against]
+				formatString: +#,0;-#,0;0
+				lineageTag: 0f92609d-ed12-44d8-a93c-1635c70373f3
+
+			measure 'Most Successful Team' = VAR TopTeam = TOPN(1, VALUES(Tournaments[winner]), CALCULATE(COUNTROWS(Tournaments)), DESC) RETURN CONCATENATEX(TopTeam, Tournaments[winner], ", ")
+				lineageTag: fb631852-2281-40e9-a40b-295d3748d998
+
+			measure 'Highest Scoring Team' = VAR TopScoring = TOPN(1, VALUES(Teams[team_name]), [Team Goals For], DESC) RETURN CONCATENATEX(TopScoring, Teams[team_name], ", ")
+				lineageTag: b0754376-bb4b-4bec-bc42-5b7dd35547af
+
+			measure 'Extra Time Matches' = CALCULATE([Total Matches], Matches[extra_time] = 1)
+				formatString: #,0
+				lineageTag: 1bca9917-a101-4a1b-b76b-9c68a88c32c1
+
+			measure 'Extra Time %' = DIVIDE([Extra Time Matches], [Total Matches], 0) * 100
+				formatString: 0.00
+				lineageTag: c590d483-0f28-437c-a767-803584ba2bfc
+
+			measure 'Penalty Shootout Matches' = CALCULATE([Total Matches], Matches[penalty_shootout] = 1)
+				formatString: #,0
+				lineageTag: 193040c0-5e43-4e52-8562-c0695755abe5
+
+			measure 'Penalty Shootout %' = DIVIDE([Penalty Shootout Matches], [Total Matches], 0) * 100
+				formatString: 0.00
+				lineageTag: 9544bea1-a9ad-4cd3-8e8f-24526f485975
+
+			measure 'Player Goals (All Eras)' = CALCULATE(COUNTROWS(Goals), Goals[own_goal] = 0)
+				formatString: #,0
+				lineageTag: 758671be-c387-4cf4-996f-7a904af76dbe
+
+			measure 'Player Appearances (1970-2026)' = COUNTROWS(Player_Appearances)
+				formatString: #,0
+				lineageTag: 0ac415b3-f91d-4a63-8504-a2fc2b6e9dd9
+
+			measure 'Player Goals (1970-2026)' = CALCULATE(COUNTROWS(Goals), Goals[own_goal] = 0, Tournaments[year] >= 1970)
+				formatString: #,0
+				lineageTag: e8ffcf55-2283-4eff-b228-5f965eb0cf94
+
+			measure 'Goals per Appearance (1970-2026)' = DIVIDE([Player Goals (1970-2026)], [Player Appearances (1970-2026)], BLANK())
+				formatString: 0.000
+				lineageTag: 49fdf5db-65c7-4a3c-9a66-44b4cbfd01db
+
+			measure 'Leading Goal Scorer' = VAR TopPlayer = TOPN(1, VALUES(Players[player_name]), [Player Goals (All Eras)], DESC) RETURN CONCATENATEX(TopPlayer, Players[player_name], ", ")
+				lineageTag: 539fd7a1-dbe9-4ed4-a6e8-ba09db392cbc
+
+			measure 'Average Attendance (2026)' = CALCULATE(AVERAGE(Matches[attendance]), NOT(ISBLANK(Matches[attendance])))
+				formatString: #,0
+				lineageTag: f9f9336c-af3c-4761-aef6-4342a0f07d45
+
+			measure 'Total Attendance (2026)' = CALCULATE(SUM(Matches[attendance]), NOT(ISBLANK(Matches[attendance])))
+				formatString: #,0
+				lineageTag: a223f32a-c973-4b7e-bda3-5905eb78e04c
+
+			partition _Measures = m
+				mode: import
+				source = let Source = #table({"_"}, {}), Removed = Table.RemoveColumns(Source, {"_"}) in Removed
+
+		relationship dbd5f841-cd8e-4ca9-94d5-29a00a336c9c
+			joinOnDateBehavior: datePartOnly
+			fromColumn: Matches.match_date
+			toColumn: LocalDateTable_1d2e19e8-2702-430c-bca4-bfdc04c5dbc4.Date
+
+		relationship AutoDetected_c75fb472-6b93-4d64-b046-2eb975f75b04
+			fromColumn: Goals.match_id
+			toColumn: Matches.match_id
+
+		relationship AutoDetected_98c5033f-da23-495b-b82c-3d7aa6fa12b0
+			fromColumn: Player_Appearances.match_id
+			toColumn: Matches.match_id
+
+		relationship AutoDetected_44b39c26-12ee-4cd6-b847-82b19bf930e7
+			fromColumn: Matches.stadium_id
+			toColumn: Stadiums.stadium_id
+
+		relationship AutoDetected_5853d14d-4af9-4103-b408-c1026409170f
+			fromColumn: Team_Matches.match_id
+			toColumn: Matches.match_id
+
+		relationship 527f7d06-9ceb-4f93-8cbb-a65c128d5268
+			joinOnDateBehavior: datePartOnly
+			fromColumn: Tournaments.start_date
+			toColumn: LocalDateTable_16644d37-f9e2-4122-8639-4c33ba333980.Date
+
+		relationship 85bbf24f-5723-4c06-bf95-6a6c554d3fbd
+			joinOnDateBehavior: datePartOnly
+			fromColumn: Tournaments.end_date
+			toColumn: LocalDateTable_c4f8fa27-6aec-4f80-b5a7-7886d7334775.Date
+
+		relationship AutoDetected_45164f86-985f-40a3-bd00-326540c076f5
+			fromColumn: Matches.tournament_id
+			toColumn: Tournaments.tournament_id
+
+		relationship AutoDetected_99ee8fc5-5cf5-4bc5-903e-cda6932ba3e1
+			fromColumn: Squads.tournament_id
+			toColumn: Tournaments.tournament_id
+
+		relationship AutoDetected_241554c8-3e25-441b-becf-a69e766a134a
+			fromColumn: Goals.team_id
+			toColumn: Teams.team_id
+
+		relationship AutoDetected_72247327-173e-488a-ab00-36781d90aded
+			fromColumn: Player_Appearances.team_id
+			toColumn: Teams.team_id
+
+		relationship AutoDetected_9dac063a-5dcf-4e32-afcf-f3cd3c2aab5e
+			fromColumn: Squads.team_id
+			toColumn: Teams.team_id
+
+		relationship AutoDetected_ebbf9f70-f6bb-4d84-8e01-73ad03f03a85
+			fromColumn: Team_Matches.team_id
+			toColumn: Teams.team_id
+
+		relationship AutoDetected_e59f6584-10d8-4119-b602-53a36906ff69
+			fromColumn: Goals.player_id
+			toColumn: Players.player_id
+
+		relationship AutoDetected_41b71e4b-1195-48be-a82b-47698dd97158
+			fromColumn: Player_Appearances.player_id
+			toColumn: Players.player_id
+
+		relationship AutoDetected_05c6aea7-32ef-4aed-b68c-93121e883782
+			fromColumn: Squads.player_id
+			toColumn: Players.player_id
+
+		relationship AutoDetected_e8e41113-2421-442e-b48b-284fef6147de
+			fromColumn: Participations.team_id
+			toColumn: Teams.team_id
+
+		relationship AutoDetected_31376b12-8ef6-4fdd-bd43-16986b2196c7
+			fromColumn: Participations.tournament_id
+			toColumn: Tournaments.tournament_id
+
+		cultureInfo en-US
+
+		annotation __PBI_TimeIntelligenceEnabled = 1
+
+		annotation PBI_QueryOrder = ["Goals","Matches","Participations","Player_Appearances","Players","Squads","Stadiums","Team_Matches","Teams","Tournaments","_Measures"]
+
+		annotation PBI_ProTooling = ["TMDLView_Desktop"]
+

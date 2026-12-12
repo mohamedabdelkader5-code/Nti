@@ -1,0 +1,81 @@
+table Goals
+	lineageTag: fe572f94-3b3f-45c7-a7bc-229a29ca35c1
+
+	column goal_id
+		dataType: string
+		lineageTag: b2ac5aed-21f4-48af-9fcd-6424439a2cc6
+		summarizeBy: none
+		sourceColumn: goal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_id
+		dataType: string
+		lineageTag: ba90ddfd-702d-4c3a-b389-c64de5bfd2da
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: string
+		lineageTag: 1f4ba04d-a2c4-4cf8-83e4-873bd0795592
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: string
+		lineageTag: 401b1d1f-4cbe-470c-9b96-fafb8cf3d0eb
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_team_id
+		dataType: string
+		lineageTag: d54eb05b-64e3-461f-a743-fe26cdd36d26
+		summarizeBy: none
+		sourceColumn: player_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column minute_label
+		dataType: string
+		lineageTag: 22b13c40-f783-4967-976a-c89042da7461
+		summarizeBy: none
+		sourceColumn: minute_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column own_goal
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f79d5a-1bbd-435d-bb55-bbcca9bde295
+		summarizeBy: sum
+		sourceColumn: own_goal
+
+		annotation SummarizationSetBy = Automatic
+
+	column penalty
+		dataType: int64
+		formatString: 0
+		lineageTag: 07d79463-63ee-4f3e-9d4c-b086456792c8
+		summarizeBy: sum
+		sourceColumn: penalty
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Goals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\MSiv\Downloads\Nti project\Nti project\Data\Cleaned\Goals.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"goal_id", type text}, {"match_id", type text}, {"team_id", type text}, {"player_id", type text}, {"player_team_id", type text}, {"minute_label", type text}, {"own_goal", Int64.Type}, {"penalty", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
